@@ -1,0 +1,61 @@
+record_type,id,name,owner_or_seller,account_id,stage,status,estimated_tcv_eur,expected_close,next_action_date,last_activity,contract_end,expected_days_to_end,expected_band,notes
+Seller,SELL-01,Test Seller 01,Test Seller 01,,,,,,,,,,,Test user. Sales team. Default preference row
+Seller,SELL-02,Test Seller 02,Test Seller 02,,,,,,,,,,,Test user. Sales team. Use for access check (J1)
+Seller,SELL-03,Test Seller 03,Test Seller 03,,,,,,,,,,,Test user. Sales team. Use for daily cap (12 alerts)
+Seller,SELL-04,Test Seller 04,Test Seller 04,,,,,,,,,,,Test user. Sales team. Use for quiet hours test
+Seller,SELL-05,Test Seller 05,Test Seller 05,,,,,,,,,,,Test user. Sales team
+Seller,SELL-06,Test Seller 06,Test Seller 06,,,,,,,,,,,Test user. Sales team
+Seller,MGR-01,Test Manager 01,Test Manager 01,,,,,,,,,,,Test user. Sales Manager role
+Account,ACC-1001,Sample Account Alpha,SELL-01,,,,,,,,2026-11-27,15,30 days or less,Test entry. Renewal at 15 days
+Account,ACC-1002,Sample Account Bravo,SELL-01,,,,,,,,2026-12-27,45,31 to 60 days,Test entry. Renewal at 45 days
+Account,ACC-1003,Sample Account Charlie,SELL-02,,,,,,,,2027-01-26,75,61 to 90 days,Test entry. Renewal at 75 days
+Account,ACC-1004,Sample Account Delta,SELL-02,,,,,,,,2027-03-12,120,Outside 90 days,Test entry. Renewal at 120 days
+Account,ACC-1005,Sample Account Echo,SELL-03,,,,,,,,2026-12-12,30,30 days or less,Test entry. Renewal at 30 days. Triggers reminder
+Account,ACC-1006,Sample Account Foxtrot,SELL-03,,,,,,,,2027-01-11,60,31 to 60 days,Test entry. Renewal at 60 days. Triggers reminder
+Account,ACC-1007,Sample Account Golf,SELL-04,,,,,,,,2027-02-10,90,61 to 90 days,Test entry. Renewal at 90 days. Triggers reminder
+Account,ACC-1008,Sample Account Hotel,SELL-05,,,,,,,,2027-05-14,183,Outside 90 days,Test entry. Outside window
+Account,ACC-1009,Sample Account India,SELL-05,,,,,,,,,,,No contract end date. Band should be blank or Outside 90 days per rule
+Opportunity,OPP-1001,Sample Opportunity Alpha 1,SELL-01,ACC-1001,Qualify,Open,85000,2026-12-15,2026-11-20,2026-11-10,,,,Control. Should not trigger any rule
+Opportunity,OPP-1002,Sample Opportunity Bravo 1,SELL-01,ACC-1002,Qualify,Open,120000,2026-11-05,2026-11-20,2026-11-09,,,,Triggers CLOSE_DATE (close date before reference date)
+Opportunity,OPP-1003,Sample Opportunity Charlie 1,SELL-02,ACC-1003,Develop Proposal,Open,64000,2026-12-18,2026-11-18,2026-11-09,,,,Control. 3 days since activity; within 30-day limit
+Opportunity,OPP-1004,Sample Opportunity Delta 1,SELL-02,ACC-1004,Develop Proposal,Open,250000,2026-12-04,2026-11-09,2026-11-05,,,,Triggers NEXT_ACTION (overdue more than one working day)
+Opportunity,OPP-1005,Sample Opportunity Echo 1,SELL-03,ACC-1005,In Negotiation,Open,410000,2026-11-30,2026-11-25,2026-10-20,,,,Triggers ACTIVITY (23 days; limit 21)
+Opportunity,OPP-1006,Sample Opportunity Foxtrot 1,SELL-03,ACC-1006,Close,Won,38000,2026-10-30,,2026-10-30,,,,Won. Must be excluded from the pipeline exception view
+Briefing Item,BI-0001,Sample news item: data platform investment,SELL-01,ACC-1001,,,,,,,,,,Source: Sample News Source A. Date 2026-11-09. Offering OFF-DATA-01 (sample)
+Briefing Item,BI-0002,Sample news item: cloud migration programme,SELL-02,ACC-1003,,,,,,,,,,Source: Sample News Source B. Date 2026-11-10. Offering OFF-CLOUD-02 (sample)
+Briefing Item,BI-0003,Sample news item: process automation review,SELL-02,ACC-1004,,,,,,,,,,Source: Sample News Source A. Date 2026-11-11. Offering OFF-PROC-03 (sample)
+Offering,OFF-DATA-01,Data and AI advisory (sample),Product team,,,,,,,,,,,Catalogue reference. Sample content only
+Offering,OFF-CLOUD-02,Cloud migration (sample),Product team,,,,,,,,,,,Catalogue reference. Sample content only
+Offering,OFF-PROC-03,Process automation (sample),Product team,,,,,,,,,,,Catalogue reference. Sample content only
+Meeting,MTG-01,Sample Account Alpha discovery call,SELL-01,ACC-1001,,,,,,,,,,2026-11-13 10:00. External attendee at alpha domain. Expect one brief
+Meeting,MTG-02,Unmatched prospect call,SELL-01,,,,,,,,,,,2026-11-13 14:00. External attendee at unknown domain. Expect No CRM match
+Meeting,MTG-03,Internal planning,SELL-01,,,,,,,,,,,2026-11-13 09:00. Internal only. Excluded from selection
+Meeting,MTG-04,Sample Account Charlie renewal review,SELL-02,ACC-1003,,,,,,,,,,2026-11-13 11:00. Topic: renewal options. External attendee. Matched
+Meeting,MTG-05,Sample Account Echo solution workshop,SELL-03,ACC-1005,,,,,,,,,,2026-11-16 10:00. Topic: solution workshop. External attendee. Matched
+Meeting,MTG-06,Sample Account Golf account review,SELL-04,ACC-1007,,,,,,,,,,2026-11-17 15:00. Topic: account review. External attendee. Matched
+Account,ACC-1010,Sample Account Juliet,SELL-06,,,,,,,,2026-12-03,21,30 days or less,Test entry. Renewal at 21 days (added for layout)
+Account,ACC-1011,Sample Account Kilo,SELL-06,,,,,,,,2027-02-02,82,61 to 90 days,Test entry. Renewal at 82 days (added for layout)
+Opportunity,OPP-1007,Sample Opportunity Golf 1,SELL-04,ACC-1007,In Negotiation,Open,180000,2026-11-10,2026-11-19,2026-11-11,,,,Triggers CLOSE_DATE (close date before reference date)
+Opportunity,OPP-1008,Sample Opportunity Golf 2,SELL-04,ACC-1007,Develop Proposal,Open,95000,2026-12-11,2026-11-02,2026-11-06,,,,Triggers NEXT_ACTION (overdue 8 working days)
+Opportunity,OPP-1009,Sample Opportunity India 1,SELL-05,ACC-1008,In Negotiation,Open,310000,2026-12-08,2026-11-30,2026-10-15,,,,Triggers ACTIVITY (28 days; limit 21)
+Opportunity,OPP-1010,Sample Opportunity India 2,SELL-05,ACC-1009,Develop Proposal,Open,42000,2026-11-27,2026-11-30,2026-11-09,,,,Control. Within all limits
+Opportunity,OPP-1011,Sample Opportunity Juliet 1,SELL-06,ACC-1010,Discover,Open,75000,2026-10-30,2026-11-13,2026-11-10,,,,Triggers CLOSE_DATE (close date before reference date)
+Opportunity,OPP-1012,Sample Opportunity Juliet 2,SELL-06,ACC-1011,Develop Proposal,Open,150000,2026-12-20,2026-11-04,2026-10-28,,,,Triggers NEXT_ACTION (overdue 6 working days)
+Opportunity,OPP-1013,Sample Opportunity Kilo 1,SELL-06,ACC-1010,In Negotiation,Open,98000,2026-12-01,2026-11-24,2026-11-02,,,,Control. Last activity 10 days ago
+Account,ACC-1012,Sample Account Lima,SELL-01,,,,,,,,2026-12-02,20,30 days or less,Test entry. Renewal at 20 days (added for Seller Home)
+Account,ACC-1013,Sample Account Mike,SELL-01,,,,,,,,2027-01-06,55,31 to 60 days,Test entry. Renewal at 55 days (added for Seller Home)
+Account,ACC-1014,Sample Account November,SELL-01,,,,,,,,2027-01-21,70,61 to 90 days,Test entry. Renewal at 70 days (added for Seller Home)
+Opportunity,OPP-1014,Sample Opportunity Lima 1,SELL-01,ACC-1012,Qualify,Open,45000,2026-12-10,2026-11-24,2026-11-10,,,,Control. Within all limits
+Opportunity,OPP-1015,Sample Opportunity Mike 1,SELL-01,ACC-1013,Develop Proposal,Open,110000,2026-12-18,2026-11-20,2026-11-11,,,,Control. Within all limits
+Opportunity,OPP-1016,Sample Opportunity November 1,SELL-01,ACC-1014,In Negotiation,Open,220000,2026-12-15,2026-11-19,2026-11-09,,,,Control. Within all limits
+Opportunity,OPP-1017,Sample Opportunity Lima 2,SELL-01,ACC-1012,Discover,Open,30000,2027-01-29,2026-11-18,2026-11-06,,,,Control. Within all limits
+Opportunity,OPP-1018,Sample Opportunity Alpha 2,SELL-01,ACC-1001,Develop Proposal,Open,64000,2026-12-22,2026-11-23,2026-11-08,,,,Control. Within all limits
+Opportunity,OPP-1019,Sample Opportunity Alpha 3,SELL-01,ACC-1001,Discover,Open,38000,2027-02-12,2026-11-26,2026-11-05,,,,Control. Within all limits
+Opportunity,OPP-1020,Sample Opportunity Alpha 4,SELL-01,ACC-1001,Qualify,Open,27000,2027-03-05,2026-11-27,2026-11-04,,,,Control. Within all limits
+Opportunity,OPP-1021,Sample Opportunity Alpha 5,SELL-01,ACC-1001,In Negotiation,Open,140000,2026-12-04,2026-11-17,2026-11-10,,,,Control. Within all limits
+Meeting,MTG-07,Sample Account Lima renewal call,SELL-01,ACC-1012,,,,,,,,,,2026-11-13 12:00. Topic: renewal call. External attendee. Matched
+Meeting,MTG-08,Sample Account Mike product review,SELL-01,ACC-1013,,,,,,,,,,2026-11-13 15:00. Topic: product review. External attendee. Matched
+Briefing Item,BI-0004,Sample news: fleet modernisation,SELL-01,ACC-1012,,,,,,,,,,Source: Sample News Source B. Date 2026-11-08. Offering OFF-CLOUD-02 (sample)
+Briefing Item,BI-0005,Sample news: analytics hiring,SELL-01,ACC-1013,,,,,,,,,,Source: Sample News Source A. Date 2026-11-10. Offering OFF-DATA-01 (sample)
+Briefing Item,BI-0006,Sample news: regional expansion,SELL-01,ACC-1014,,,,,,,,,,Source: Sample News Source B. Date 2026-11-06. Offering OFF-PROC-03 (sample)
+Briefing Item,BI-0007,Sample news: contract review,SELL-01,ACC-1002,,,,,,,,,,Source: Sample News Source A. Date 2026-11-04. Offering OFF-PROC-03 (sample)

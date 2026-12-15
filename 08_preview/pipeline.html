@@ -1,0 +1,1064 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline (wireframe)</title>
+<style>
+:root {
+  --navy: #052831; --navy-2: #0a3440; --teal: #00c6c2; --teal-ink: #00857f; --teal-soft: #dff7f6;
+  --putty: #fdf7ea; --ink: #052831; --muted: #4f6870; --line: #dde6e9; --bg: #f3f6f7; --card: #ffffff;
+  --red: #b3261e; --red-bg: #fbe4e1; --amber: #8a5a00; --amber-bg: #fdf0cc; --green: #1b7a45; --green-bg: #dff3e7;
+  --blue: #1d5fb8; --blue-bg: #e4edfa; --grey: #4f6870; --grey-bg: #e9eff1; --orange: #a7450f; --orange-bg: #fde9dc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --navy: #031b22; --navy-2: #062b35; --teal-soft: #0d3a3c; --bg: #071a20; --card: #0d2630; --ink: #e8f1f3; --muted: #9db4bb; --line: #1e3a43; --putty: #0d2630;
+    --red: #ff8f87; --red-bg: #3b1816; --amber: #f5c86b; --amber-bg: #3a2e10; --green: #7fdba6; --green-bg: #123325; --blue: #9cc3f7; --blue-bg: #15283f; --grey: #9db4bb; --grey-bg: #1b2f36; --orange: #ffb08a; --orange-bg: #3a2216; --teal-ink: #3fd6d2;
+  }
+}
+:root[data-theme="dark"] {
+  --navy: #031b22; --navy-2: #062b35; --teal-soft: #0d3a3c; --bg: #071a20; --card: #0d2630; --ink: #e8f1f3; --muted: #9db4bb; --line: #1e3a43; --putty: #0d2630;
+  --red: #ff8f87; --red-bg: #3b1816; --amber: #f5c86b; --amber-bg: #3a2e10; --green: #7fdba6; --green-bg: #123325; --blue: #9cc3f7; --blue-bg: #15283f; --grey: #9db4bb; --grey-bg: #1b2f36; --orange: #ffb08a; --orange-bg: #3a2216; --teal-ink: #3fd6d2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 "Avenir Next LT Pro", "Segoe UI", Arial, sans-serif; }
+h1, h2, h3 { font-family: "Segoe UI", Arial, sans-serif; }
+a { color: inherit; }
+
+/* Shell */
+.app { display: grid; grid-template-columns: 200px minmax(0, 1fr); min-height: 100vh; }
+aside { background: var(--navy); color: #d3e6ea; padding: 16px 12px; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+.brand { padding: 0 6px; }
+.brand .logo { width: 150px; height: auto; display: block; }
+.brand-sub { color: #8fb3bb; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; margin: 6px 6px 14px; }
+.menu { display: flex; flex-direction: column; gap: 2px; }
+.menu a { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 8px; text-decoration: none; color: #d3e6ea; font-size: 13.5px; }
+.menu a .ic { width: 20px; text-align: center; color: var(--teal); }
+.menu a.on { background: var(--teal); color: var(--navy); font-weight: 700; }
+.menu a.on .ic { color: var(--navy); }
+.menu .sep { height: 1px; background: #1d4550; margin: 12px 6px; }
+.side-foot { margin-top: auto; }
+.side-foot .menu { margin-bottom: 18px; }
+.slogan { color: #fff; font-size: 13.5px; line-height: 1.35; margin: 0 6px 10px; }
+.side-foot .bar { width: 36px; height: 3px; background: var(--teal); border-radius: 2px; margin-left: 6px; }
+
+main { min-width: 0; display: flex; flex-direction: column; }
+.topbar { display: flex; align-items: center; gap: 14px; padding: 8px 18px; background: var(--navy-2); color: #fff; }
+.title-tag { font-size: 13px; color: #b9d3d8; white-space: nowrap; }
+.search { flex: 1; max-width: 560px; background: #fff; color: #5b7077; border-radius: 8px; padding: 6px 12px; font-size: 13px; }
+.topbar .date { margin-left: auto; font-size: 13px; color: #d3e6ea; white-space: nowrap; }
+.bell { font-size: 17px; position: relative; }
+.bell::after { content: ""; position: absolute; top: -2px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: #ff6b5e; }
+.user { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--teal); color: var(--navy); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.user .n { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+.user .r { font-size: 12px; color: #b9d3d8; }
+
+.content { padding: 14px 18px 12px; display: flex; flex-direction: column; flex: 1; }
+.page-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.page-head h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.2px; }
+.page-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+
+/* Symmetric grid: equal column widths per row, equal panel heights per row */
+.row { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; align-items: stretch; }
+.row:last-child { margin-bottom: 0; }
+.row > * { min-width: 0; }
+.row.c1 { --cols: 1; } .row.c2 { --cols: 2; } .row.c3 { --cols: 3; }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; min-width: 0; box-shadow: 0 1px 2px rgba(5,40,49,.05); }
+.phead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.badge { width: 30px; height: 30px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-ink); display: grid; place-items: center; font-size: 14px; flex: none; }
+.phead h2 { margin: 0; font-size: 14.5px; font-weight: 700; }
+.phead .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.phead .more { margin-left: auto; color: var(--teal-ink); font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.phead .spacer { margin-left: auto; }
+.body { flex: 1; display: flex; flex-direction: column; }
+.grow { flex: 1; }
+
+.li { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--line); }
+.li:first-child { border-top: 0; padding-top: 0; }
+.li .t { font-weight: 700; font-size: 13px; }
+.li .m { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.lead { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.time { color: var(--muted); font-size: 13px; min-width: 100px; font-variant-numeric: tabular-nums; }
+.rowicon { width: 30px; height: 30px; border-radius: 10px; background: var(--teal-soft); color: var(--teal-ink); display: grid; place-items: center; flex: none; font-size: 16px; }
+.chk { width: 17px; height: 17px; border: 1.6px solid #7f969d; border-radius: 4px; flex: none; }
+.due { color: var(--teal-ink); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.chev { color: var(--muted); }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.pill::before { content: "\25CF"; font-size: 8px; }
+.p-red { color: var(--red); background: var(--red-bg); }
+.p-orange { color: var(--orange); background: var(--orange-bg); }
+.p-amber { color: var(--amber); background: var(--amber-bg); }
+.p-green { color: var(--green); background: var(--green-bg); }
+.p-blue { color: var(--blue); background: var(--blue-bg); }
+.p-grey { color: var(--grey); background: var(--grey-bg); }
+.p-plain::before { content: none; }
+
+.src { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 6px; background: var(--blue-bg); color: var(--blue); white-space: nowrap; }
+.src.sirion { background: #e3f1f8; color: #0b6aa5; }
+.src.kantata { background: #e2f5ec; color: #137a4a; }
+.src.d365 { background: #ece8fa; color: #4b36a3; }
+.src.outlook { background: #e4edfa; color: #1d5fb8; }
+.src.teams { background: #e9e9fb; color: #4347b0; }
+.src.news { background: var(--grey-bg); color: var(--grey); }
+.src.li { background: #e3eefa; color: #0a66c2; }
+
+.btn { font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--teal); background: var(--teal); color: var(--navy); cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-block; }
+.btn.out { background: transparent; color: var(--teal-ink); border-color: var(--teal); }
+.btn.sm { font-size: 12.5px; padding: 5px 10px; }
+.btn[disabled] { background: var(--grey-bg); color: var(--grey); border-color: var(--line); }
+
+.tbl { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; }
+.tbl th { text-align: left; color: var(--muted); font-weight: 700; font-size: 12px; padding: 6px 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tbl tr:last-child td { border-bottom: 0; }
+.scroll { overflow-x: auto; flex: 1; }
+.strong { font-weight: 700; }
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.inp, .sel { font: inherit; font-size: 13px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.inp { flex: 1; min-width: 220px; color: var(--muted); }
+.sel { min-width: 140px; }
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--muted); font-size: 12.5px; }
+.pg { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--line); font-size: 12.5px; margin-left: 4px; }
+.pg.on { background: var(--teal); color: var(--navy); border-color: var(--teal); font-weight: 700; }
+
+.kv { display: grid; grid-template-columns: minmax(110px, 0.9fr) minmax(0, 1.4fr); gap: 5px 12px; font-size: 13.5px; }
+.kv > div:nth-child(odd) { color: var(--muted); }
+.kv-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.kv-row:last-child { border-bottom: 0; }
+.kv-row > span:first-child { color: var(--muted); }
+
+.sw { display: inline-block; width: 36px; height: 20px; border-radius: 999px; background: var(--teal); position: relative; flex: none; }
+.sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.sw.off { background: var(--line); }
+.sw.off::after { right: auto; left: 3px; }
+
+.seg { display: inline-flex; border: 1px solid var(--teal); border-radius: 8px; overflow: hidden; }
+.seg span { padding: 8px 16px; font-size: 13.5px; font-weight: 700; color: var(--teal-ink); }
+.seg span.on { background: var(--teal); color: var(--navy); }
+
+.banner { display: grid; grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr)); background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 18px; overflow: hidden; }
+.banner > div { padding: 10px 14px; border-left: 1px solid var(--line); }
+.banner > div:first-child { border-left: 0; background: var(--teal-soft); }
+.banner .k { color: var(--muted); font-size: 12.5px; }
+.banner .v { font-size: 15px; font-weight: 700; margin-top: 3px; }
+.banner .v small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+
+.kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpi > div { padding: 6px 18px; border-left: 1px solid var(--line); }
+.kpi > div:first-child { border-left: 0; }
+.kpi .n { font-size: 26px; font-weight: 700; color: var(--ink); }
+.kpi .l { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+.num { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
+.ins { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.ins:first-child { border-top: 0; padding-top: 0; }
+.ins .t { flex: 1; font-size: 13.5px; }
+.ins .meta { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+.bars { display: flex; align-items: flex-end; gap: 16px; height: 110px; padding: 6px 4px 0; border-bottom: 1px solid var(--line); }
+.bars .b { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.bars .b div { width: 100%; border-radius: 6px 6px 0 0; }
+.bars-x { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); padding-top: 8px; }
+.bars-x span { flex: 1; text-align: center; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+
+.flow { display: grid; grid-template-columns: 30px 170px minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.flow:first-child { border-top: 0; }
+.flow .ico { width: 30px; height: 30px; border-radius: 8px; background: var(--teal-soft); color: var(--teal-ink); display: grid; place-items: center; }
+.flow .meta { color: var(--muted); font-size: 12.5px; }
+.step { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+.step:first-child { border-top: 0; padding-top: 0; }
+
+.lock { font-size: 12.5px; color: var(--blue); background: var(--blue-bg); padding: 9px 12px; border-radius: 8px; margin-top: auto; }
+.note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.meta { color: var(--muted); font-size: 12.5px; }
+.foot { margin-top: auto; padding-top: 16px; color: var(--muted); font-size: 12px; text-align: right; }
+
+@media (max-width: 1100px) {
+  .row, .row.c3 { --cols: 1; grid-template-columns: 1fr; }
+  .banner { grid-template-columns: 1fr 1fr; }
+  .kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi > div:nth-child(3) { border-left: 0; }
+}
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; padding: 14px; }
+  .menu { flex-direction: row; flex-wrap: wrap; }
+  .menu a { padding: 7px 10px; font-size: 13.5px; }
+  .menu .sep, .side-foot, .brand-sub { display: none; }
+  .topbar { flex-wrap: wrap; padding: 10px 14px; }
+  .topbar .date, .title-tag { display: none; }
+  .search { max-width: none; flex-basis: 100%; }
+  .content { padding: 16px; }
+  .page-head { flex-direction: column; align-items: flex-start; }
+  .banner { grid-template-columns: 1fr; }
+  .banner > div { border-left: 0; border-top: 1px solid var(--line); }
+  .kv { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 30px minmax(0, 1fr); }
+  .flow > :last-child { grid-column: 2; }
+}
+
+
+[hidden] { display: none !important; }
+.cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 1; }
+.cell { border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.cell .t { font-weight: 700; }
+.cell .m { color: var(--muted); font-size: 12.5px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.is-done { opacity: .55; }
+.is-done .t, .is-done td:first-child { text-decoration: line-through; }
+.user { position: relative; cursor: pointer; }
+.pop { position: absolute; right: 0; top: 44px; background: #fff; color: #052831; border-radius: 8px; min-width: 210px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); z-index: 20; padding: 6px; }
+.pop .who { padding: 8px 10px; border-bottom: 1px solid #dde6e9; margin-bottom: 4px; font-size: 13px; }
+.pop a, .pop .item { display: block; padding: 8px 10px; border-radius: 6px; font-size: 13.5px; color: #052831; text-decoration: none; }
+.pop a:hover { background: #e0f7f6; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip { font: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--teal); color: var(--navy); border-color: var(--teal); }
+.bulk { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.bulk .btn { font-size: 12.5px; padding: 6px 10px; }
+input.sel { width: 15px; height: 15px; accent-color: #00c6c2; margin: 0 8px 0 0; flex: none; }
+.kpi-link { cursor: pointer; }
+.kpi-link:hover .n { color: var(--teal-ink); }
+.summary-line { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+details.more-sec { margin-top: 4px; }
+details.more-sec > summary { list-style: none; cursor: pointer; font-weight: 700; color: var(--teal-ink); padding: 10px 0; border-top: 1px solid var(--line); }
+details.more-sec > summary::-webkit-details-marker { display: none; }
+details.more-sec > summary::before { content: "+ "; }
+details.more-sec[open] > summary::before { content: "- "; }
+.li .actions { display: flex; gap: 6px; align-items: center; flex: none; }
+.dateinp { font: inherit; font-size: 12.5px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+.ins.clickable { cursor: pointer; }
+.ins.clickable:hover .t { color: var(--teal-ink); }
+.pill.neutral { color: var(--muted); background: var(--grey-bg); }
+
+[data-roles] { }
+body[data-role="seller"] [data-roles]:not([data-roles~="seller"]) { display: none !important; }
+body[data-role="manager"] [data-roles]:not([data-roles~="manager"]) { display: none !important; }
+body[data-role="leader"] [data-roles]:not([data-roles~="leader"]) { display: none !important; }
+.role-menu { border-top: 1px solid #dde6e9; margin-top: 4px; padding-top: 4px; }
+.role-menu .item { cursor: pointer; }
+.role-menu .item[aria-pressed="true"] { font-weight: 700; background: #e0f7f6; }
+.pending-tag { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--amber); background: var(--amber-bg); padding: 2px 8px; border-radius: 999px; }
+.date-actions { display: flex; gap: 6px; margin-top: 6px; }
+tr.is-pending td { background: var(--amber-bg); }
+.pending-tag.queued { color: var(--blue); background: var(--blue-bg); }
+@media (max-width: 860px) {
+  .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
+  .kpi-row > div { border-left: 0; padding: 4px 6px; }
+  .kpi-row .n { font-size: 20px; }
+}
+.kpi-row { gap: 12px; }
+.kpi-row > div { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 10px; padding: 12px 14px; background: var(--card); }
+.kpi-row > div:nth-child(2) { border-left-color: var(--red); }
+.kpi-row > div:nth-child(3) { border-left-color: var(--amber); }
+.kpi-row > div:nth-child(4) { border-left-color: var(--green); }
+.kpi-row .n { font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.kpi-row .l { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.plan-edit-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--blue-bg); color: var(--blue); padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+.plan-pending { background: var(--amber-bg); color: var(--amber); padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; font-weight: 700; }
+.acct.editing [contenteditable] { outline: 1px dashed var(--teal); outline-offset: 2px; border-radius: 3px; min-width: 20px; }
+.pipe-grid { display: grid; grid-template-columns: minmax(0, 2.8fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.pipe-main, .pipe-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.issue { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 6px; border-left: 3px solid; white-space: nowrap; }
+.issue::before { content: "\25CF"; font-size: 8px; }
+.issue-crit { color: var(--red); background: var(--red-bg); border-left-color: var(--red); }
+.issue-warn { color: var(--amber); background: var(--amber-bg); border-left-color: var(--amber); }
+.issue-ok { color: var(--green); background: var(--green-bg); border-left-color: var(--green); }
+.rowmenu { background: transparent; border: 0; font-size: 18px; color: var(--muted); cursor: pointer; padding: 0 6px; }
+@media (max-width: 1100px) { .pipe-grid { grid-template-columns: 1fr; } }
+
+.hero { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 60%, #0f6f75 100%); color: #fff; border-radius: 14px; padding: 22px 26px; margin-bottom: 18px; }
+.hero h2 { margin: 2px 0 4px; font-size: 24px; font-weight: 700; color: #fff; }
+.hero p { margin: 0; color: #cfe6ea; font-size: 14px; }
+.hero-kicker { font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: #8fe6e3; }
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero .btn { background: var(--teal); color: var(--navy); border-color: var(--teal); }
+.hero .btn.out { background: transparent; color: #fff; border-color: #8fe6e3; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.kpi-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid var(--teal); }
+.kpi-card.accent-red { border-top-color: var(--red); }
+.kpi-card.accent-amber { border-top-color: var(--amber); }
+.kpi-card.accent-green { border-top-color: var(--green); }
+.kpi-ico { width: 40px; height: 40px; border-radius: 12px; background: var(--teal-soft); color: var(--teal-ink); display: grid; place-items: center; font-size: 18px; }
+.kpi-val { font-size: 30px; font-weight: 700; line-height: 1; color: var(--ink); }
+.kpi-lbl { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 6px; }
+.kpi-side { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.trend { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.trend.up { color: var(--green); background: var(--green-bg); }
+.trend.down { color: var(--red); background: var(--red-bg); }
+.trend.flat { color: var(--grey); background: var(--grey-bg); }
+.spark { width: 80px; height: 28px; }
+.spark polyline { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chart-card .body { align-items: center; }
+.donut-wrap { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; justify-content: center; padding: 6px 0; }
+.donut-svg { width: 180px; height: 180px; }
+.donut-svg .seg { cursor: pointer; transition: stroke-width .15s; }
+.donut-svg .seg:hover { stroke-width: 7; }
+.donut-svg .seg.picked { stroke-width: 8; }
+.donut-total { font-size: 7px; font-weight: 700; fill: var(--ink); }
+.legend-list { display: flex; flex-direction: column; gap: 8px; min-width: 200px; }
+.legend-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 13.5px; }
+.legend-item:hover { background: var(--teal-soft); }
+.legend-item b { margin-left: auto; color: var(--ink); }
+.legend-item.picked { background: var(--teal-soft); outline: 2px solid var(--teal); }
+.dot { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.bar-chart { display: flex; align-items: flex-end; justify-content: space-around; gap: 14px; height: 220px; width: 100%; padding-top: 10px; }
+.bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; cursor: pointer; max-width: 110px; height: 100%; justify-content: flex-end; }
+.bar-col b { font-size: 16px; color: var(--ink); }
+.bar-col span { font-size: 12px; color: var(--muted); text-align: center; }
+.bar-track { height: 140px; width: 100%; display: flex; align-items: flex-end; background: var(--bg); border-radius: 10px; overflow: hidden; }
+.bar-fill { width: 100%; border-radius: 10px 10px 0 0; transition: filter .15s; }
+.bar-col:hover .bar-fill { filter: brightness(1.08); }
+.bar-col.picked .bar-fill { outline: 2px solid var(--ink); outline-offset: 2px; }
+.dim { opacity: .3; transition: opacity .2s; }
+.xrow { border-top: 1px solid var(--line); padding: 4px 0; }
+.xrow:first-child { border-top: 0; }
+.xrow summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 4px; border-radius: 8px; }
+.xrow summary::-webkit-details-marker { display: none; }
+.xrow summary:hover { background: var(--teal-soft); }
+.xrow summary::after { content: "\203A"; color: var(--muted); font-size: 18px; margin-left: 6px; transition: transform .15s; }
+.xrow[open] summary::after { transform: rotate(90deg); }
+.xrow .t { font-weight: 700; font-size: 14px; }
+.xbody { padding: 4px 4px 12px 4px; color: var(--muted); font-size: 13px; }
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.news-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--card); }
+.news-card:hover { border-color: var(--teal); }
+.news-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--teal-ink); }
+.news-card .t { font-weight: 700; }
+.news-card .m { color: var(--muted); font-size: 12.5px; }
+.alert-row { transition: background .15s; border-radius: 8px; padding-left: 6px; padding-right: 6px; }
+.alert-row:hover { background: var(--bg); }
+@media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .kpi-grid, .news-grid { grid-template-columns: 1fr; } .bar-chart { height: 200px; } }
+.mp-toolbar-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mp-select { flex: 1; min-width: 300px; }
+.mp-toolbar .meta { margin-top: 8px; }
+.mp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.mp-card { min-height: 100%; }
+.mp-person { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.mp-person .t { font-weight: 700; font-size: 15px; }
+.mp-person .m { color: var(--muted); font-size: 12.5px; }
+.mp-person .lock { margin-top: 8px; }
+.mp-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--teal); color: var(--navy); display: grid; place-items: center; font-weight: 700; font-size: 17px; flex: none; }
+.mp-list { margin: 0; padding-left: 18px; }
+.mp-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.mp-item:first-of-type { border-top: 0; }
+.mp-item:hover { background: var(--bg); }
+.mp-ico { width: 36px; height: 36px; border-radius: 10px; background: var(--teal-soft); color: var(--teal-ink); display: grid; place-items: center; font-weight: 700; flex: none; }
+.mp-ico.src-outlook { background: #e4edfa; color: #1d5fb8; }
+.mp-ico.src-teams { background: #e9e9fb; color: #4347b0; }
+.mp-txt { flex: 1; min-width: 0; }
+.mp-txt .t { font-weight: 700; font-size: 13.5px; }
+.mp-txt .m { color: var(--muted); font-size: 12.5px; }
+.mp-more { display: inline-block; margin-top: 10px; color: var(--teal-ink); font-weight: 700; font-size: 13px; text-decoration: none; }
+.mp-sys { padding: 8px 0; border-top: 1px solid var(--line); }
+.mp-sys:first-of-type { border-top: 0; }
+.mp-sys-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; color: var(--ink); }
+.mp-step { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--line); }
+.mp-step:first-of-type { border-top: 0; }
+.mp-step .t { font-weight: 700; font-size: 13px; }
+.mp-step .m { color: var(--muted); font-size: 12.5px; }
+.mp-step-ico { width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: var(--navy); display: grid; place-items: center; font-size: 11px; flex: none; }
+.mp-row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; cursor: pointer; background: var(--card); }
+.mp-row:hover { border-color: var(--teal); background: var(--teal-soft); }
+.mp-time { font-weight: 700; color: var(--teal-ink); min-width: 56px; }
+.mp-row-txt { flex: 1; min-width: 0; }
+.mp-row-txt .t { font-weight: 700; font-size: 13.5px; }
+.mp-row-txt .m { color: var(--muted); font-size: 12.5px; }
+@media (max-width: 1100px) { .mp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .mp-grid { grid-template-columns: 1fr; } }
+
+/* phone: two-up KPI cards */
+@media (max-width: 600px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi-card { padding: 14px; }
+  .kpi-card .kpi-ico { width: 34px; height: 34px; }
+  .kpi-card .kpi-val { font-size: 24px; }
+  .hero { padding: 18px; }
+}
+
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><img class="logo" alt="Version 1" src="data:image/png;base64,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"></div>
+  <div class="brand-sub">Seller Intelligence</div>
+  <nav class="menu">
+    <a href="seller_home.html"><span class="ic">&#8962;</span>Home</a>
+    <a href="notifications.html"><span class="ic">&#9685;</span>Notifications</a>
+    <a href="meetings.html"><span class="ic">&#9638;</span>Meetings</a>
+    <a class="on" href="pipeline.html"><span class="ic">&#9650;</span>Pipeline</a>
+    <a href="renewals.html"><span class="ic">&#8635;</span>Renewals</a>
+    <a href="accounts.html"><span class="ic">&#9776;</span>Accounts</a>
+    <div class="sep"></div>
+    <a data-roles="manager leader" href="team.html"><span class="ic">&#9819;</span>Team activity</a>
+    <a data-roles="leader" href="insights_private.html"><span class="ic">&#9632;</span>Private insights</a>
+    <a data-roles="leader" href="insights_financial.html"><span class="ic">&#9632;</span>Financial Services insights</a>
+    <a data-roles="leader" href="insights_ireland.html"><span class="ic">&#9632;</span>Ireland Public insights</a>
+    <a data-roles="leader" href="insights_uk.html"><span class="ic">&#9632;</span>UK Public insights</a>
+  </nav>
+  <div class="side-foot">
+    <nav class="menu">
+      <a href="https://copilot.cloud.microsoft/agents/saleschat" target="_blank" rel="noopener"><span class="ic">&#10022;</span>Ask Copilot</a>
+    </nav>
+    <div class="slogan">Smarter together<br>for what's next.</div>
+    <div class="bar"></div>
+  </div>
+</aside>
+<main>
+  <div class="topbar">
+    <div class="title-tag">Seller Intelligence</div>
+    <div class="search" role="link" tabindex="0" style="cursor:pointer" onclick="window.open('https://copilot.cloud.microsoft/agents/saleschat','_blank','noopener')">Ask Copilot a question about your accounts, opportunities or people...</div>
+    <div class="date">Thu, 12 Nov 2026</div>
+    <div class="bell">&#128276;</div>
+    <div class="user" data-menu>
+      <div class="avatar">TS</div>
+      <div><div class="n">Test Seller 01</div><div class="r">Seller</div></div>
+      <div class="pop" hidden>
+        <div class="who"><strong>Test Seller 01</strong><br>Seller · sample account</div>
+        <div class="role-menu">
+        <span class="item" data-set-role="seller" aria-pressed="true">View as: Seller</span>
+        <span class="item" data-set-role="manager" aria-pressed="false">View as: Manager</span>
+        <span class="item" data-set-role="leader" aria-pressed="false">View as: CCO, DCO or Admin</span>
+        </div>
+        <a href="settings.html">Settings</a>
+        <span class="item">Sign out</span>
+      </div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="hero"><div><div class="hero-kicker">Reference date 12 November 2026</div><h2>Pipeline and Deal Health</h2><p>Opportunities that need judgement, evidence or action, limited to what your role can access.</p></div><div class="hero-cta"><a class="btn" href="#">View full pipeline &rarr;</a></div></div>
+
+    <div class="kpi-grid">
+      <div data-roles="seller" class="kpi-card accent-teal"><div class="kpi-ico">&#9650;</div><div class="kpi-body"><div class="kpi-val">10</div><div class="kpi-lbl">Your open opportunities</div></div><div class="kpi-side"><span class="trend up">EUR 804k + GBP 65k</span></div></div>
+      <div data-roles="seller" class="kpi-card accent-red"><div class="kpi-ico">&#9888;</div><div class="kpi-body"><div class="kpi-val">1</div><div class="kpi-lbl">Need attention</div></div><div class="kpi-side"><span class="trend down">1 close date at risk</span></div></div>
+      <div data-roles="seller" class="kpi-card accent-green"><div class="kpi-ico">&#10003;</div><div class="kpi-body"><div class="kpi-val">9</div><div class="kpi-lbl">On track</div></div><div class="kpi-side"><span class="trend up">90% of open</span></div></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div data-roles="manager" class="kpi-card accent-teal"><div class="kpi-ico">&#9650;</div><div class="kpi-body"><div class="kpi-val">15</div><div class="kpi-lbl">Team open opportunities</div></div><div class="kpi-side"><span class="trend flat">SELL-01 to 04</span></div></div>
+      <div data-roles="manager" class="kpi-card accent-red"><div class="kpi-ico">&#9888;</div><div class="kpi-body"><div class="kpi-val">5</div><div class="kpi-lbl">Team exceptions</div></div><div class="kpi-side"><span class="trend down">Review this week</span></div></div>
+      <div data-roles="manager" class="kpi-card accent-amber"><div class="kpi-ico">&#8634;</div><div class="kpi-body"><div class="kpi-val">EUR 1.28M + GBP 517k</div><div class="kpi-lbl">Team open value</div></div><div class="kpi-side"><span class="trend flat">Contracting currency</span></div></div>
+      <div data-roles="manager" class="kpi-card accent-green"><div class="kpi-ico">&#10003;</div><div class="kpi-body"><div class="kpi-val">10</div><div class="kpi-lbl">On track</div></div><div class="kpi-side"><span class="trend up">67% of open</span></div></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div data-roles="leader" class="kpi-card accent-teal"><div class="kpi-ico">&#9650;</div><div class="kpi-body"><div class="kpi-val">20</div><div class="kpi-lbl">All open opportunities</div></div><div class="kpi-side"><span class="trend flat">All sellers</span></div></div>
+      <div data-roles="leader" class="kpi-card accent-red"><div class="kpi-ico">&#9888;</div><div class="kpi-body"><div class="kpi-val">8</div><div class="kpi-lbl">Exceptions</div></div><div class="kpi-side"><span class="trend down">Across 6 sellers</span></div></div>
+      <div data-roles="leader" class="kpi-card accent-amber"><div class="kpi-ico">&#8634;</div><div class="kpi-body"><div class="kpi-val">EUR 1.78M + GBP 666k</div><div class="kpi-lbl">Open value</div></div><div class="kpi-side"><span class="trend flat">Contracting currency</span></div></div>
+      <div data-roles="leader" class="kpi-card accent-green"><div class="kpi-ico">&#10003;</div><div class="kpi-body"><div class="kpi-val">12</div><div class="kpi-lbl">On track</div></div><div class="kpi-side"><span class="trend up">60% of open</span></div></div>
+    </div>
+
+    <div class="row c1" data-roles="seller">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9650;</div><div><h2>Your open opportunities (10)</h2><div class="sub">Opportunities you own. One is flagged for attention. Click a theme on the right to filter</div></div><span class="spacer"></span><span class="meta" data-count></span></div>
+        <div class="filters">
+          <input class="inp" type="search" placeholder="Search opportunities or accounts" data-filter="q">
+          <select class="sel" data-filter="sector"><option value="all">All sectors</option><option>Private Sector</option><option>Financial Services</option><option>Ireland Public Sector</option><option>UK Public Sector</option></select>
+          <select class="sel" data-filter="stage"><option value="all">All stages</option><option>Discover</option><option>Qualify</option><option>Develop Proposal</option><option>In Negotiation</option></select>
+          <select class="sel" data-filter="issue"><option value="all">All issue types</option><option>Close date at risk</option><option>Missing next action</option><option>No recent activity</option><option>On track</option></select>
+          <button class="btn sm out" type="button" data-clear>Clear all filters</button>
+        </div>
+        <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Opportunity</th><th>Account</th><th>Stage</th><th>Estimated TCV</th><th>Expected close</th><th>Last activity</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr data-sector="Financial Services" data-stage="Qualify" data-issue="Close date at risk"><td><div class="strong">Sample Opportunity Bravo 1</div><div class="sm-t">OPP-1002</div></td><td>Sample Account Bravo</td><td>Qualify</td><td>EUR 120,000</td><td><input class="dateinp" type="date" value="2026-11-05"></td><td>9 Nov 2026</td><td><span class="pill p-red">Close date at risk</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="Private Sector" data-stage="Qualify" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 1</div><div class="sm-t">OPP-1001</div></td><td>Sample Account Alpha</td><td>Qualify</td><td>EUR 85,000</td><td><input class="dateinp" type="date" value="2026-12-15"></td><td>10 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="Private Sector" data-stage="Qualify" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 4</div><div class="sm-t">OPP-1020</div></td><td>Sample Account Alpha</td><td>Qualify</td><td>EUR 27,000</td><td><input class="dateinp" type="date" value="2027-03-05"></td><td>4 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="UK Public Sector" data-stage="Qualify" data-issue="On track"><td><div class="strong">Sample Opportunity Lima 1</div><div class="sm-t">OPP-1014</div></td><td>Sample Account Lima</td><td>Qualify</td><td>GBP 39,000</td><td><input class="dateinp" type="date" value="2026-12-10"></td><td>10 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="Private Sector" data-stage="Discover" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 3</div><div class="sm-t">OPP-1019</div></td><td>Sample Account Alpha</td><td>Discover</td><td>EUR 38,000</td><td><input class="dateinp" type="date" value="2027-02-12"></td><td>5 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="UK Public Sector" data-stage="Discover" data-issue="On track"><td><div class="strong">Sample Opportunity Lima 2</div><div class="sm-t">OPP-1017</div></td><td>Sample Account Lima</td><td>Discover</td><td>GBP 26,000</td><td><input class="dateinp" type="date" value="2027-01-29"></td><td>6 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="Private Sector" data-stage="Develop Proposal" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 2</div><div class="sm-t">OPP-1018</div></td><td>Sample Account Alpha</td><td>Develop Proposal</td><td>EUR 64,000</td><td><input class="dateinp" type="date" value="2026-12-22"></td><td>8 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="Financial Services" data-stage="Develop Proposal" data-issue="On track"><td><div class="strong">Sample Opportunity Mike 1</div><div class="sm-t">OPP-1015</div></td><td>Sample Account Mike</td><td>Develop Proposal</td><td>EUR 110,000</td><td><input class="dateinp" type="date" value="2026-12-18"></td><td>11 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="Ireland Public Sector" data-stage="In Negotiation" data-issue="On track"><td><div class="strong">Sample Opportunity November 1</div><div class="sm-t">OPP-1016</div></td><td>Sample Account November</td><td>In Negotiation</td><td>EUR 220,000</td><td><input class="dateinp" type="date" value="2026-12-15"></td><td>9 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="Private Sector" data-stage="In Negotiation" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 5</div><div class="sm-t">OPP-1021</div></td><td>Sample Account Alpha</td><td>In Negotiation</td><td>EUR 140,000</td><td><input class="dateinp" type="date" value="2026-12-04"></td><td>10 Nov 2026</td><td><span class="pill p-green">On track</span></td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+    <div class="row c3" data-roles="seller">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#10022;</div><div><h2>Deal-health insights (5)</h2><div class="sub">Your opportunities. Click a theme to filter the table</div></div></div>
+        <div class="body">
+          <div class="ins clickable" data-set-filter="issue|Close date at risk"><span class="num" style="background:var(--red-bg);color:var(--red)">1</span><span class="t">Opportunities with stale close dates</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|Missing next action"><span class="num" style="background:var(--grey-bg);color:var(--grey)">0</span><span class="t">Missing next actions</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|No recent activity"><span class="num" style="background:var(--grey-bg);color:var(--grey)">0</span><span class="t">No recent activity (over 21 days)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins"><span class="num" style="background:var(--blue-bg);color:var(--blue)">0</span><span class="t">Approvals delayed (rule not in sample)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|On track"><span class="num" style="background:var(--green-bg);color:var(--green)">9</span><span class="t">Opportunities on track</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|all"><span class="num" style="background:var(--teal-soft);color:var(--teal-ink)">&#8634;</span><span class="t"><strong>Show all opportunities (reset)</strong></span><span class="chev">&rsaquo;</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9888;</div><div><h2>Your risk themes (2)</h2><div class="sub">From your open opportunities only</div></div></div>
+        <div class="body">
+          <div class="ins"><span class="num" style="background:var(--red-bg);color:var(--red)">1</span><span class="t">Close date in the past (Bravo 1)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins"><span class="num" style="background:var(--amber-bg);color:var(--amber)">1</span><span class="t">Customer contact on Lima 2 is 6 days old</span><span class="chev">&rsaquo;</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="phead"><div class="badge">&#10003;</div><div><h2>Recommended actions (3)</h2><div class="sub">Tick off as you complete them</div></div></div>
+        <div class="body">
+          <div class="step"><span class="chk"></span><span>Reconfirm the Bravo 1 close date with the buyer</span><span class="chev">&rsaquo;</span></div>
+          <div class="step"><span class="chk"></span><span>Log a customer contact on Alpha 3 before 12 Nov</span><span class="chev">&rsaquo;</span></div>
+          <div class="step"><span class="chk"></span><span>Confirm the Alpha 5 negotiation timeline (close 4 Dec)</span><span class="chev">&rsaquo;</span></div>
+        </div>
+      </section>
+    </div>
+    <div class="row c1" data-roles="seller">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#8635;</div><div><h2>Your recent material movements (2)</h2><div class="sub">Last 14 days (29 Oct to 12 Nov 2026). From audit history, sample</div></div></div>
+        <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Date</th><th>Opportunity</th><th>Account</th><th>Change</th><th>Previous to new</th><th>Source</th></tr></thead>
+          <tbody>
+            <tr><td>9 Nov 2026</td><td>Sample Opportunity Alpha 1</td><td>Sample Account Alpha</td><td>Estimated TCV</td><td>EUR 80,000 to 85,000</td><td><span class="src d365">Dynamics 365</span></td></tr>
+            <tr><td>30 Oct 2026</td><td>Sample Opportunity Bravo 1</td><td>Sample Account Bravo</td><td>Close date moved</td><td>28 Oct to 5 Nov 2026</td><td><span class="src d365">Dynamics 365</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="row c1" data-roles="manager leader">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9650;</div><div><h2>Opportunities requiring attention: <span data-roles="manager">team (5)</span><span data-roles="leader">all sellers (8)</span></h2><div class="sub">Open opportunities with an exception. Managers see SELL-01 to 04. CCO, DCO and Admin see all sellers</div></div><span class="spacer"></span><span class="meta" data-count></span></div>
+        <div class="filters">
+          <input class="inp" type="search" placeholder="Search opportunities, accounts or owners" data-filter="q">
+          <select class="sel" data-filter="sector"><option value="all">All sectors</option><option>Private Sector</option><option>Financial Services</option><option>Ireland Public Sector</option><option>UK Public Sector</option></select>
+          <select class="sel" data-filter="stage"><option value="all">All stages</option><option>Discover</option><option>Qualify</option><option>Develop Proposal</option><option>In Negotiation</option></select>
+          <select class="sel" data-filter="issue"><option value="all">All issue types</option><option>Close date at risk</option><option>Missing next action</option><option>No recent activity</option></select>
+          <button class="btn sm out" type="button" data-clear>Clear all filters</button>
+        </div>
+        <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Opportunity</th><th>Account</th><th>Owner</th><th>Issue</th><th>Severity</th><th>Expected close</th><th>Stage</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr data-sector="Financial Services" data-roles="manager leader" data-stage="Qualify" data-issue="Close date at risk"><td><div class="strong">Sample Opportunity Bravo 1</div><div class="sm-t">OPP-1002</div></td><td>Sample Account Bravo</td><td>Test Seller 01</td><td>Close date at risk</td><td><span class="pill p-red">High</span></td><td><input class="dateinp" type="date" value="2026-11-05"></td><td>Qualify</td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="UK Public Sector" data-roles="manager leader" data-stage="Develop Proposal" data-issue="Missing next action"><td><div class="strong">Sample Opportunity Delta 1</div><div class="sm-t">OPP-1004</div></td><td>Sample Account Delta</td><td>Test Seller 02</td><td>Missing next action</td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-12-04"></td><td>Develop Proposal</td><td><button class="btn sm out" type="button" data-review>Add action</button></td></tr>
+            <tr data-sector="Private Sector" data-roles="manager leader" data-stage="In Negotiation" data-issue="No recent activity"><td><div class="strong">Sample Opportunity Echo 1</div><div class="sm-t">OPP-1005</div></td><td>Sample Account Echo</td><td>Test Seller 03</td><td>No recent activity</td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-11-30"></td><td>In Negotiation</td><td><button class="btn sm out" type="button" data-review>Add action</button></td></tr>
+            <tr data-sector="UK Public Sector" data-roles="manager leader" data-stage="In Negotiation" data-issue="Close date at risk"><td><div class="strong">Sample Opportunity Golf 1</div><div class="sm-t">OPP-1007</div></td><td>Sample Account Golf</td><td>Test Seller 04</td><td>Close date at risk</td><td><span class="pill p-red">High</span></td><td><input class="dateinp" type="date" value="2026-11-10"></td><td>In Negotiation</td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="UK Public Sector" data-roles="manager leader" data-stage="Develop Proposal" data-issue="Missing next action"><td><div class="strong">Sample Opportunity Golf 2</div><div class="sm-t">OPP-1008</div></td><td>Sample Account Golf</td><td>Test Seller 04</td><td>Missing next action</td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-12-11"></td><td>Develop Proposal</td><td><button class="btn sm out" type="button" data-review>Add action</button></td></tr>
+            <tr data-sector="Ireland Public Sector" data-roles="leader" data-stage="In Negotiation" data-issue="No recent activity"><td><div class="strong">Sample Opportunity India 1</div><div class="sm-t">OPP-1009</div></td><td>Sample Account Hotel</td><td>Test Seller 05</td><td>No recent activity</td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-12-08"></td><td>In Negotiation</td><td><button class="btn sm out" type="button" data-review>Add action</button></td></tr>
+            <tr data-sector="UK Public Sector" data-roles="leader" data-stage="Discover" data-issue="Close date at risk"><td><div class="strong">Sample Opportunity Juliet 1</div><div class="sm-t">OPP-1011</div></td><td>Sample Account Juliet</td><td>Test Seller 06</td><td>Close date at risk</td><td><span class="pill p-red">High</span></td><td><input class="dateinp" type="date" value="2026-10-30"></td><td>Discover</td><td><button class="btn sm out" type="button" data-review>Review</button></td></tr>
+            <tr data-sector="Ireland Public Sector" data-roles="leader" data-stage="Develop Proposal" data-issue="Missing next action"><td><div class="strong">Sample Opportunity Juliet 2</div><div class="sm-t">OPP-1012</div></td><td>Sample Account Kilo</td><td>Test Seller 06</td><td>Missing next action</td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-12-20"></td><td>Develop Proposal</td><td><button class="btn sm out" type="button" data-review>Add action</button></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+    <div class="row c3" data-roles="manager leader">
+      <section class="panel" data-roles="manager">
+        <div class="phead"><div class="badge">&#10022;</div><div><h2>Team deal-health (5)</h2><div class="sub">Click a theme to filter the table</div></div></div>
+        <div class="body">
+          <div class="ins clickable" data-set-filter="issue|Close date at risk"><span class="num" style="background:var(--red-bg);color:var(--red)">2</span><span class="t">Stale close dates (Bravo 1, Golf 1)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|Missing next action"><span class="num" style="background:var(--amber-bg);color:var(--amber)">2</span><span class="t">Missing next actions (Delta 1, Golf 2)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|No recent activity"><span class="num" style="background:var(--amber-bg);color:var(--amber)">1</span><span class="t">No recent activity (Echo 1)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|all"><span class="num" style="background:var(--teal-soft);color:var(--teal-ink)">&#8634;</span><span class="t"><strong>Show all opportunities (reset)</strong></span><span class="chev">&rsaquo;</span></div>
+        </div>
+      </section>
+      <section class="panel" data-roles="leader">
+        <div class="phead"><div class="badge">&#10022;</div><div><h2>All-seller deal-health (5)</h2><div class="sub">Click a theme to filter the table</div></div></div>
+        <div class="body">
+          <div class="ins clickable" data-set-filter="issue|Close date at risk"><span class="num" style="background:var(--red-bg);color:var(--red)">3</span><span class="t">Stale close dates</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|Missing next action"><span class="num" style="background:var(--amber-bg);color:var(--amber)">3</span><span class="t">Missing next actions</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|No recent activity"><span class="num" style="background:var(--amber-bg);color:var(--amber)">2</span><span class="t">No recent activity</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|all"><span class="num" style="background:var(--teal-soft);color:var(--teal-ink)">&#8634;</span><span class="t"><strong>Show all opportunities (reset)</strong></span><span class="chev">&rsaquo;</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="phead"><div class="badge">&#10003;</div><div><h2>Recommended actions (3)</h2><div class="sub">Team follow-ups for this view</div></div></div>
+        <div class="body">
+          <div class="step"><span class="chk"></span><span>Reconfirm close dates past due with each owner</span><span class="chev">&rsaquo;</span></div>
+          <div class="step"><span class="chk"></span><span>Set next actions on Delta 1, Golf 2 and Juliet 2</span><span class="chev">&rsaquo;</span></div>
+          <div class="step"><span class="chk"></span><span>Review Echo 1 activity with Test Seller 03</span><span class="chev">&rsaquo;</span></div>
+        </div>
+      </section>
+    </div>
+    <div class="row c1" data-roles="manager leader">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#8635;</div><div><h2>Team material movements (5)</h2><div class="sub">Last 14 days (29 Oct to 12 Nov 2026). From audit history, sample</div></div></div>
+        <div class="scroll">
+        <table class="tbl">
+          <thead><tr><th>Date</th><th>Opportunity</th><th>Account</th><th>Owner</th><th>Change</th><th>Previous to new</th></tr></thead>
+          <tbody>
+            <tr><td>9 Nov 2026</td><td>Sample Opportunity Alpha 1</td><td>Sample Account Alpha</td><td>Test Seller 01</td><td>Estimated TCV</td><td>EUR 80,000 to 85,000</td></tr>
+            <tr><td>6 Nov 2026</td><td>Sample Opportunity Echo 1</td><td>Sample Account Echo</td><td>Test Seller 03</td><td>Close date moved</td><td>20 Nov to 30 Nov 2026</td></tr>
+            <tr><td>4 Nov 2026</td><td>Sample Opportunity Delta 1</td><td>Sample Account Delta</td><td>Test Seller 02</td><td>Next action moved</td><td>6 Nov to 9 Nov 2026</td></tr>
+            <tr><td>2 Nov 2026</td><td>Sample Opportunity Delta 1</td><td>Sample Account Delta</td><td>Test Seller 02</td><td>Stage changed</td><td>Qualify to Develop Proposal</td></tr>
+            <tr><td>30 Oct 2026</td><td>Sample Opportunity Bravo 1</td><td>Sample Account Bravo</td><td>Test Seller 01</td><td>Close date moved</td><td>28 Oct to 5 Nov 2026</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+
+
+
+    <div class="foot">Conceptual future-state mock-up with sample data. Not final product UI.</div>
+  </div>
+</main>
+</div>
+<script>
+(function () {
+  var ROLE_LABELS = {
+    seller: ['Test Seller 01', 'Seller'],
+    manager: ['Test Manager 01', 'Manager, team SELL-01 to 04'],
+    leader: ['CCO / DCO / Admin', 'All sellers']
+  };
+
+  function all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  function visible(el) { return el.offsetParent !== null; }
+
+  function roleOk(el) {
+    var dr = el.getAttribute('data-roles');
+    if (!dr) return true;
+    return dr.split(' ').indexOf(document.body.getAttribute('data-role')) !== -1;
+  }
+
+  function meetingsScope() { return document.getElementById('meetings') || document; }
+
+  function applyFilters(scope) {
+    var base = (scope && scope.classList && scope.classList.contains('panel')) ? [scope] : all('.panel', scope);
+    var panels = base.filter(function (p) {
+      return p.querySelector('[data-filter]') && p.querySelector('tbody tr[data-stage]');
+    });
+    panels.forEach(function (panel) {
+      var vals = {};
+      all('[data-filter]', panel).forEach(function (c) {
+        vals[c.getAttribute('data-filter')] = c.getAttribute('data-filter') === 'q' ? c.value.toLowerCase() : c.value;
+      });
+      var rows = all('tbody tr[data-stage]', panel).filter(roleOk);
+      rows.forEach(function (r) {
+        var ok = true;
+        Object.keys(vals).forEach(function (k) {
+          var v = vals[k];
+          if (!v || v === 'all') return;
+          if (k === 'q') { if (r.textContent.toLowerCase().indexOf(v) === -1) ok = false; }
+          else if (r.getAttribute('data-' + k) !== v) ok = false;
+        });
+        r.hidden = !ok;
+      });
+      var count = panel.querySelector('[data-count]');
+      if (count) {
+        var shown = rows.filter(function (r) { return !r.hidden; }).length;
+        count.textContent = shown + ' of ' + rows.length + ' opportunities';
+      }
+      var tbody = panel.querySelector('tbody');
+      if (tbody) {
+        var shownCount = rows.filter(function (r) { return !r.hidden; }).length;
+        var emptyRow = tbody.querySelector('tr.empty-row');
+        if (shownCount === 0) {
+          if (!emptyRow) {
+            emptyRow = document.createElement('tr');
+            emptyRow.className = 'empty-row';
+            var cell = document.createElement('td');
+            cell.colSpan = tbody.parentElement.querySelectorAll('thead th').length;
+            cell.style.color = 'var(--muted)';
+            cell.textContent = 'No opportunities match this filter. Use Show all or Clear all filters to reset.';
+            emptyRow.appendChild(cell);
+            tbody.appendChild(emptyRow);
+          }
+          emptyRow.hidden = false;
+        } else if (emptyRow) { emptyRow.hidden = true; }
+      }
+    });
+  }
+
+  function updateDate(input) {
+    var td = input.parentElement;
+    var row = td.closest('tr');
+    var changed = input.value !== input.getAttribute('data-original');
+    var actions = td.querySelector('.date-actions');
+    var tag = td.querySelector('.pending-tag');
+    if (changed) {
+      if (!actions) {
+        actions = document.createElement('div');
+        actions.className = 'date-actions';
+        actions.innerHTML = '<button class="btn sm" type="button" data-save-date>Save</button><button class="btn sm out" type="button" data-cancel-date>Cancel</button>';
+        td.appendChild(actions);
+      }
+      if (!tag) {
+        tag = document.createElement('span');
+        tag.className = 'pending-tag';
+        tag.textContent = 'Pending save to Dynamics 365';
+        td.appendChild(tag);
+      }
+      if (row) row.classList.add('is-pending');
+    } else {
+      if (actions) actions.remove();
+      if (tag) tag.remove();
+      if (row) row.classList.remove('is-pending');
+    }
+  }
+  function refreshMeeting(sc) {
+    var sel = sc.querySelector('[data-meeting-select]');
+    if (!sel) return;
+    var id = sel.value;
+    var status = sc.querySelector('[data-meeting-status]');
+    all('[data-brief]', sc).forEach(function (b) {
+      var on = b.getAttribute('data-brief') === id;
+      b.hidden = !on;
+      if (!on) return;
+      var prepared = b.getAttribute('data-prepared') === '1';
+      var empty = b.querySelector('.brief-empty');
+      var content = b.querySelector('.brief-content');
+      if (empty) empty.hidden = prepared;
+      if (content) content.hidden = !prepared;
+      if (status) { status.textContent = b.getAttribute('data-label'); status.className = 'pill ' + b.getAttribute('data-pill'); }
+    });
+  }
+
+  function selectMeeting(id) {
+    var sc = meetingsScope();
+    var sel = sc.querySelector('[data-meeting-select]');
+    if (sel) sel.value = id;
+    refreshMeeting(sc);
+  }
+
+  function restorePlan(block) {
+    if (block._snap) block.innerHTML = block._snap;
+    block._snap = null;
+    block.classList.remove('editing');
+    var edit = (block.closest('.screen') || document).querySelector('[data-edit-plan]');
+    if (edit) edit.disabled = false;
+  }
+  function applyPick(scope) {
+    all('.dim', scope).forEach(function (e) { e.classList.remove('dim'); });
+    all('.picked', scope).forEach(function (e) { e.classList.remove('picked'); });
+    if (!scope._pick) return;
+    var parts = scope._pick.split('|');
+    var grp = parts[0], val = parts[1];
+    all('[data-' + grp + ']', scope).forEach(function (e) {
+      if (e.getAttribute('data-' + grp) !== val) e.classList.add('dim');
+    });
+    all('[data-pick]', scope).forEach(function (e) {
+      if (e.getAttribute('data-pick') === grp && e.getAttribute('data-value') === val) e.classList.add('picked');
+    });
+  }
+  function refreshAccounts() {
+    var sel = document.querySelector('[data-account-select]');
+    if (!sel) return;
+    if (!sel._all) sel._all = Array.prototype.slice.call(sel.options);
+    var role = document.body.getAttribute('data-role');
+    var keep = sel.value;
+    sel.innerHTML = '';
+    sel._all.forEach(function (o) {
+      var dr = o.getAttribute('data-roles') || '';
+      if (dr.split(' ').indexOf(role) !== -1) sel.appendChild(o);
+    });
+    var found = Array.prototype.some.call(sel.options, function (o) { return o.value === keep; });
+    if (!found) keep = sel.options.length ? sel.options[0].value : '';
+    sel.value = keep;
+    var scope = sel.closest('.screen') || document;
+    all('.acct', scope).forEach(function (b) {
+      var dr = b.getAttribute('data-roles') || '';
+      b.hidden = !(dr.split(' ').indexOf(role) !== -1 && b.getAttribute('data-acc') === keep);
+    });
+  }
+  function setRole(role) {
+    if (!ROLE_LABELS[role]) return;
+    document.body.setAttribute('data-role', role);
+    all('.user').forEach(function (u) {
+      var n = u.querySelector('.n'), r = u.querySelector('.r'), av = u.querySelector('.avatar');
+      if (n) n.textContent = ROLE_LABELS[role][0];
+      if (r) r.textContent = ROLE_LABELS[role][1];
+      if (av) av.textContent = role === 'seller' ? 'TS' : role === 'manager' ? 'TM' : 'LD';
+    });
+    all('[data-set-role]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-set-role') === role ? 'true' : 'false');
+    });
+    try { sessionStorage.setItem('ci-role', role); } catch (e) { /* storage unavailable */ }
+    applyFilters(document);
+    refreshAccounts();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+
+    var roleBtn = t.closest('[data-set-role]');
+    if (roleBtn) { setRole(roleBtn.getAttribute('data-set-role')); return; }
+
+    var menu = t.closest('[data-menu]');
+    if (menu) {
+      var pop = menu.querySelector('.pop');
+      all('.pop').forEach(function (p) { if (p !== pop) p.hidden = true; });
+      if (pop) pop.hidden = !pop.hidden;
+      return;
+    }
+    all('.pop').forEach(function (p) { p.hidden = true; });
+
+    var done = t.closest('[data-done]');
+    if (done) {
+      var row = done.closest('.li, .step');
+      if (row) row.classList.add('is-done');
+      done.disabled = true; done.textContent = 'Done';
+      return;
+    }
+
+    var snooze = t.closest('[data-snooze]');
+    if (snooze) {
+      var sr = snooze.closest('.li');
+      if (sr) { sr.setAttribute('data-snoozed', '1'); sr.hidden = true; }
+      return;
+    }
+
+    var bulk = t.closest('[data-bulk]');
+    if (bulk) {
+      var panel = bulk.closest('.panel');
+      var action = bulk.getAttribute('data-bulk');
+      all('input.sel:checked', panel).forEach(function (cb) {
+        var rw = cb.closest('.li');
+        if (rw) {
+          if (action === 'snooze') { rw.setAttribute('data-snoozed', '1'); rw.hidden = true; }
+          else rw.classList.add('is-done');
+        }
+        cb.checked = false;
+      });
+      return;
+    }
+
+    var chip = t.closest('[data-chip]');
+    if (chip) {
+      var chipScope = chip.closest('.panel');
+      all('[data-chip]', chipScope).forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      var val = chip.getAttribute('data-chip');
+      all('[data-type]', chipScope).forEach(function (r) {
+        r.hidden = r.getAttribute('data-snoozed') === '1' || !(val === 'all' || r.getAttribute('data-type') === val);
+      });
+      return;
+    }
+
+    var view = t.closest('[data-view]');
+    if (view) {
+      var screen = view.closest('.screen') || document;
+      all('[data-view]', screen).forEach(function (s) {
+        var on = s === view;
+        s.classList.toggle('on', on);
+        s.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var v = view.getAttribute('data-view');
+      all('[data-view-block]', screen).forEach(function (b) { b.hidden = b.getAttribute('data-view-block') !== v; });
+      return;
+    }
+
+    var selMeeting = t.closest('[data-select-meeting]');
+    if (selMeeting) {
+      var mid = selMeeting.getAttribute('data-select-meeting');
+      var mscreen = document.getElementById('meetings');
+      if (mscreen) {
+        location.hash = '#meetings';
+        selectMeeting(mid);
+        var todayTab = mscreen.querySelector('[data-view="today"]');
+        if (todayTab) todayTab.click();
+      } else {
+        location.href = 'meetings.html?m=' + mid;
+      }
+      return;
+    }
+
+    var prep = t.closest('[data-prepare]');
+    if (prep) {
+      var pb = prep.closest('[data-brief]');
+      pb.setAttribute('data-prepared', '1');
+      pb.setAttribute('data-label', 'Brief ready');
+      pb.setAttribute('data-pill', 'p-green');
+      refreshMeeting(meetingsScope());
+      return;
+    }
+
+    var matchBrief = t.closest('[data-match-brief]');
+    if (matchBrief) {
+      var mb = matchBrief.closest('[data-brief]');
+      mb.setAttribute('data-label', 'Matched: pending review');
+      mb.setAttribute('data-pill', 'p-amber');
+      refreshMeeting(meetingsScope());
+      return;
+    }
+
+    var match = t.closest('[data-match]');
+    if (match) {
+      var mr = match.closest('.li');
+      var pill = mr && mr.querySelector('[data-state]');
+      if (pill) { pill.textContent = 'Matched: Sample Account Alpha (review)'; pill.className = 'pill p-green'; }
+      match.remove();
+      return;
+    }
+
+    var status = t.closest('[data-status]');
+    if (status) {
+      var value = status.getAttribute('data-status');
+      var holder = status.closest('.li, tr, .kv-row');
+      var state = holder && holder.querySelector('[data-state]');
+      if (state) state.textContent = value;
+      status.disabled = true; status.textContent = value;
+      return;
+    }
+
+    var setFilter = t.closest('[data-set-filter]');
+    if (setFilter) {
+      var parts = setFilter.getAttribute('data-set-filter').split('|');
+      var sc = setFilter.closest('.screen') || document;
+      var sel = all('select[data-filter="' + parts[0] + '"]', sc).filter(visible)[0];
+      if (sel) {
+        sel.value = sel.value === parts[1] ? 'all' : parts[1];
+        applyFilters(sel.closest('.panel') || document);
+        sel.closest('.panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
+
+    var target = t.closest('[data-scroll-to]');
+    if (target) {
+      var el = document.getElementById(target.getAttribute('data-scroll-to'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    var clr = t.closest('[data-clear]');
+    if (clr) {
+      var cs = clr.closest('.panel') || document;
+      all('[data-filter]', cs).forEach(function (c) { c.value = c.tagName === 'SELECT' ? 'all' : ''; });
+      applyFilters(cs);
+      return;
+    }
+
+    var saveDate = t.closest('[data-save-date]');
+    if (saveDate) {
+      var sTd = saveDate.closest('td');
+      var sTag = sTd.querySelector('.pending-tag');
+      if (sTag) { sTag.textContent = 'Queued for Dynamics 365 (prototype, not connected)'; sTag.className = 'pending-tag queued'; }
+      saveDate.disabled = true; saveDate.textContent = 'Queued';
+      var sCancel = sTd.querySelector('[data-cancel-date]');
+      if (sCancel) sCancel.disabled = true;
+      return;
+    }
+
+    var cancelDate = t.closest('[data-cancel-date]');
+    if (cancelDate) {
+      var cTd = cancelDate.closest('td');
+      var cInput = cTd.querySelector('input.dateinp');
+      if (cInput) { cInput.value = cInput.getAttribute('data-original'); updateDate(cInput); }
+      return;
+    }
+    var editPlan = t.closest('[data-edit-plan]');
+    if (editPlan) {
+      var eScope = editPlan.closest('.screen') || document;
+      var eBlock = all('.acct', eScope).filter(function (b) { return !b.hidden; })[0];
+      if (eBlock && !eBlock.classList.contains('editing')) {
+        eBlock._snap = eBlock.innerHTML;
+        eBlock.classList.add('editing');
+        all('[data-editable] .t, [data-editable] .m, [data-editable] .kv-row > span', eBlock).forEach(function (el) { el.setAttribute('contenteditable', 'true'); });
+        var eBar = document.createElement('div');
+        eBar.className = 'plan-edit-bar';
+        eBar.innerHTML = '<span>Editing. Changes stay pending until saved to Dynamics 365.</span><div><button class="btn sm" type="button" data-save-plan>Save</button> <button class="btn sm out" type="button" data-cancel-plan>Cancel</button></div>';
+        eBlock.insertBefore(eBar, eBlock.firstChild);
+        editPlan.disabled = true;
+      }
+      return;
+    }
+
+    var savePlan = t.closest('[data-save-plan]');
+    if (savePlan) {
+      var sBlock = savePlan.closest('.acct');
+      all('[contenteditable]', sBlock).forEach(function (el) { el.removeAttribute('contenteditable'); });
+      sBlock.classList.remove('editing');
+      var sBar = sBlock.querySelector('.plan-edit-bar');
+      if (sBar) sBar.remove();
+      var sPending = document.createElement('div');
+      sPending.className = 'plan-pending';
+      sPending.textContent = 'Pending save to Dynamics 365. Changes queued (prototype, not connected)';
+      sBlock.insertBefore(sPending, sBlock.firstChild);
+      sBlock._snap = null;
+      var sEdit = (sBlock.closest('.screen') || document).querySelector('[data-edit-plan]');
+      if (sEdit) sEdit.disabled = false;
+      return;
+    }
+
+    var cancelPlan = t.closest('[data-cancel-plan]');
+    if (cancelPlan) {
+      var cBlock = cancelPlan.closest('.acct');
+      if (cBlock) restorePlan(cBlock);
+      return;
+    }
+    var pick = t.closest('[data-pick]');
+    if (pick) {
+      var pScope = pick.closest('.screen') || document;
+      var key = pick.getAttribute('data-pick') + '|' + pick.getAttribute('data-value');
+      pScope._pick = pScope._pick === key ? null : key;
+      applyPick(pScope);
+      return;
+    }
+
+    var pickClear = t.closest('[data-pick-clear]');
+    if (pickClear) {
+      var cScope = pickClear.closest('.screen') || document;
+      cScope._pick = null;
+      applyPick(cScope);
+      return;
+    }
+    var refresh = t.closest('[data-refresh]');
+    if (refresh) {
+      refresh.disabled = true;
+      refresh.textContent = 'Refreshing...';
+      setTimeout(function () { refresh.disabled = false; refresh.textContent = 'Refresh preparation'; }, 900);
+      return;
+    }
+    var review = t.closest('[data-review]');
+    if (review) {
+      review.disabled = true; review.textContent = 'Reviewed';
+      var tr = review.closest('tr');
+      if (tr) tr.classList.add('is-done');
+    }
+  });
+
+  document.addEventListener('input', function (e) {
+    if (e.target.matches('[data-filter]')) applyFilters(e.target.closest('.panel') || document);
+  });
+
+  document.addEventListener('change', function (e) {
+    if (e.target.matches('input.dateinp')) updateDate(e.target);
+    if (e.target.matches('[data-filter]')) applyFilters(e.target.closest('.panel') || document);
+    if (e.target.matches('[data-meeting-select]')) refreshMeeting(meetingsScope());
+    if (e.target.matches('[data-account-select]')) {
+      all('.acct.editing').forEach(restorePlan);
+      refreshAccounts();
+    }
+  });
+
+  var saved = null;
+  try { saved = sessionStorage.getItem('ci-role'); } catch (e) { saved = null; }
+  setRole(ROLE_LABELS[saved] ? saved : 'seller');
+
+  all('input.dateinp').forEach(function (i) { i.setAttribute('data-original', i.value); });
+  var m = new URLSearchParams(location.search).get('m');
+  if (m && !document.getElementById('meetings')) selectMeeting(m);
+  else refreshMeeting(meetingsScope());
+
+  refreshAccounts();
+  all('.screen').forEach(applyFilters);
+  if (!document.querySelector('.screen')) applyFilters(document);
+})();
+
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>

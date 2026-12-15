@@ -1,0 +1,98 @@
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">Thursday 12 November 2026</div>
+        <h2>Notifications</h2>
+        <p>7 alerts need your attention today. One is critical and cannot be snoozed.</p>
+      </div>
+      <div class="hero-cta"><a class="btn" href="settings.html">Reminder settings</a></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card accent-teal">
+        <div class="kpi-ico">&#9685;</div>
+        <div class="kpi-body"><div class="kpi-val">7</div><div class="kpi-lbl">Alerts today</div></div>
+        <div class="kpi-side"><span class="trend up">&#9650; 2 since yesterday</span></div>
+      </div>
+      <div class="kpi-card accent-red">
+        <div class="kpi-ico">&#9888;</div>
+        <div class="kpi-body"><div class="kpi-val">1</div><div class="kpi-lbl">Critical</div></div>
+        <div class="kpi-side"><span class="trend flat">Not suppressible</span></div>
+      </div>
+      <div class="kpi-card accent-amber">
+        <div class="kpi-ico">&#9202;</div>
+        <div class="kpi-body"><div class="kpi-val">6</div><div class="kpi-lbl">Open alerts (New)</div></div>
+        <div class="kpi-side"><span class="trend flat">Cap 10 per day</span></div>
+      </div>
+      <div class="kpi-card accent-green">
+        <div class="kpi-ico">&#10003;</div>
+        <div class="kpi-body"><div class="kpi-val">08:00</div><div class="kpi-lbl">Next digest</div></div>
+        <div class="kpi-side"><span class="trend flat">Mon to Fri</span></div>
+      </div>
+    </div>
+
+    <div class="row c2">
+      <section class="panel chart-card">
+        <div class="phead"><div class="badge">&#9632;</div><div><h2>Alerts by type</h2><div class="sub">Select a segment to filter the list</div></div><span class="spacer"></span><button class="btn sm out" type="button" data-pick-clear>Clear</button></div>
+        {{DONUT_TYPE}}
+      </section>
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9881;</div><div><h2>Delivery settings</h2><div class="sub">Digest and quiet hours. Change in Settings</div></div></div>
+        <div class="body">
+          <div class="kv-row"><span>Digest</span><span>08:00, Monday to Friday</span></div>
+          <div class="kv-row"><span>Channels</span><span>Email and Teams on</span></div>
+          <div class="kv-row"><span>Daily cap</span><span>10 non-critical items</span></div>
+          <div class="kv-row"><span>Quiet hours</span><span>19:00 to 07:00</span></div>
+          <div class="kv-row"><span>Snooze</span><span>1 day</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="row c1">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9685;</div><div><h2>Today's notifications (7)</h2><div class="sub">Filter by type, select several, or act on each alert</div></div></div>
+        <div class="chips">
+          <button class="chip" type="button" data-chip="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-chip="control" aria-pressed="false">Control</button>
+          <button class="chip" type="button" data-chip="close" aria-pressed="false">Close date</button>
+          <button class="chip" type="button" data-chip="nextaction" aria-pressed="false">Next action</button>
+          <button class="chip" type="button" data-chip="renewal" aria-pressed="false">Renewal</button>
+          <button class="chip" type="button" data-chip="activity" aria-pressed="false">Activity</button>
+          <button class="chip" type="button" data-chip="plan" aria-pressed="false">Plan</button>
+        </div>
+        <div class="bulk">
+          <span>Select alerts, then:</span>
+          <button class="btn sm out" type="button" data-bulk="snooze">Snooze selected</button>
+          <button class="btn sm out" type="button" data-bulk="done">Mark selected done</button>
+        </div>
+        <div class="body">
+          <div class="li alert-row" data-type="control"><div class="lead"><input class="sel" type="checkbox" aria-label="Select"><div class="rowicon">&#9638;</div><div><div class="t">Control: DPIA not signed</div><div class="m">LinkedIn summary pending · Named control owner · 2 hours ago</div></div></div><div class="actions"><span class="pill p-red">Critical</span><button class="btn sm out" type="button" data-done>Done</button></div></div>
+          <div class="li alert-row" data-type="close"><div class="lead"><input class="sel" type="checkbox" aria-label="Select"><div class="rowicon">&#9650;</div><div><div class="t">Close date at risk</div><div class="m">Sample Opportunity Bravo 1 · Expected close 5 Nov 2026</div></div></div><div class="actions"><span class="src d365">Dynamics 365</span><span class="pill p-red">High</span><button class="btn sm out" type="button" data-snooze>Snooze</button><button class="btn sm" type="button" data-done>Done</button></div></div>
+          <div class="li alert-row" data-type="renewal"><div class="lead"><input class="sel" type="checkbox" aria-label="Select"><div class="rowicon">&#8635;</div><div><div class="t">Renewal window, 20 days</div><div class="m">Sample Account Lima · End 2 Dec 2026 · Reminder not yet due</div></div></div><div class="actions"><span class="src d365">Dynamics 365</span><span class="pill p-red">High</span><button class="btn sm out" type="button" data-snooze>Snooze</button><button class="btn sm" type="button" data-done>Done</button></div></div>
+          <div class="li alert-row" data-type="renewal"><div class="lead"><input class="sel" type="checkbox" aria-label="Select"><div class="rowicon">&#8635;</div><div><div class="t">Renewal window, 55 days</div><div class="m">Sample Account Mike · End 6 Jan 2027</div></div></div><div class="actions"><span class="src d365">Dynamics 365</span><span class="pill p-amber">Medium</span><button class="btn sm out" type="button" data-snooze>Snooze</button><button class="btn sm" type="button" data-done>Done</button></div></div>
+          <div class="li alert-row" data-type="activity"><div class="lead"><input class="sel" type="checkbox" aria-label="Select"><div class="rowicon">&#9650;</div><div><div class="t">No recent activity</div><div class="m">Sample Opportunity Alpha 3 · 26 days since last activity</div></div></div><div class="actions"><span class="src d365">Dynamics 365</span><span class="pill p-amber">Medium</span><button class="btn sm out" type="button" data-snooze>Snooze</button><button class="btn sm" type="button" data-done>Done</button></div></div>
+          <div class="li alert-row" data-type="nextaction"><div class="lead"><input class="sel" type="checkbox" aria-label="Select"><div class="rowicon">&#9650;</div><div><div class="t">Missing next action</div><div class="m">Sample Opportunity Lima 2 · Next action due 18 Nov 2026</div></div></div><div class="actions"><span class="src d365">Dynamics 365</span><span class="pill p-green">Low</span><button class="btn sm out" type="button" data-snooze>Snooze</button><button class="btn sm" type="button" data-done>Done</button></div></div>
+          <div class="li alert-row" data-type="plan"><div class="lead"><input class="sel" type="checkbox" aria-label="Select"><div class="rowicon">&#9819;</div><div><div class="t">Account plan action due</div><div class="m">Sample Account Alpha · Due in 5 days</div></div></div><div class="actions"><span class="src d365">Dynamics 365</span><span class="pill p-green">Low</span><button class="btn sm out" type="button" data-snooze>Snooze</button><button class="btn sm" type="button" data-done>Done</button></div></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="row c2">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#10022;</div><div><h2>Daily summary preview (5)</h2><div class="sub">What you receive each morning (sample)</div></div></div>
+        <div class="body">
+          <div class="kv-row"><span><span class="pill p-red">1</span> meeting to prepare</span><span class="meta">Sample Account Alpha</span></div>
+          <div class="kv-row"><span><span class="pill p-amber">2</span> opportunities need attention</span><span class="meta">Bravo, Lima 2</span></div>
+          <div class="kv-row"><span><span class="pill p-amber">2</span> contracts in renewal window</span><span class="meta">Lima 20 days, Mike 55 days</span></div>
+          <div class="kv-row"><span><span class="pill p-grey">2</span> relevant account news items</span><span class="meta">Lima, Mike</span></div>
+          <div class="kv-row"><span><span class="pill p-red">1</span> critical control alert</span><span class="meta">DPIA not signed</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9888;</div><div><h2>Critical alerts (1)</h2><div class="sub">Never suppressed by the daily cap, quiet hours or snooze</div></div></div>
+        <div class="body">
+          <div class="li"><div><div class="t">Control: DPIA not signed</div><div class="m">Blocks LinkedIn data in briefs. Named control owner</div></div><span class="pill p-red">Critical</span></div>
+          <div class="grow"></div>
+          <div class="lock">Snooze and the daily cap do not apply to critical alerts.</div>
+        </div>
+      </section>
+    </div>

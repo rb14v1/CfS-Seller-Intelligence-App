@@ -1,0 +1,15 @@
+﻿account_id,account,sector,currency,reminder_days,budget_year_end,sample_note
+ACC-1001,Sample Account Alpha,Private Sector,EUR,90/60/30,Calendar year,Private template
+ACC-1002,Sample Account Bravo,Financial Services,EUR,90/60/30,Calendar year,FS template. Third-party review due 30 Nov 2026
+ACC-1003,Sample Account Charlie,Ireland Public Sector,EUR,180/120/60,31 Dec 2026,Ireland public template
+ACC-1004,Sample Account Delta,UK Public Sector,GBP,180/120/60,31 Mar 2027,UK public template
+ACC-1005,Sample Account Echo,Private Sector,EUR,90/60/30,Calendar year,Private template
+ACC-1006,Sample Account Foxtrot,Private Sector,EUR,90/60/30,Calendar year,Private template
+ACC-1007,Sample Account Golf,UK Public Sector,GBP,180/120/60,31 Mar 2027,UK public template
+ACC-1008,Sample Account Hotel,Ireland Public Sector,EUR,180/120/60,31 Dec 2026,Ireland public template
+ACC-1009,Sample Account India,Private Sector,EUR,90/60/30,Calendar year,Private template
+ACC-1010,Sample Account Juliet,UK Public Sector,GBP,180/120/60,31 Mar 2027,UK public template
+ACC-1011,Sample Account Kilo,Ireland Public Sector,EUR,180/120/60,31 Dec 2026,Ireland public template
+ACC-1012,Sample Account Lima,UK Public Sector,GBP,180/120/60,31 Mar 2027,UK public template
+ACC-1013,Sample Account Mike,Financial Services,EUR,90/60/30,Calendar year,FS template
+ACC-1014,Sample Account November,Ireland Public Sector,EUR,180/120/60,31 Dec 2026,Ireland public template

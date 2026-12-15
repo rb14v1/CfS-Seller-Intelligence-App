@@ -1,0 +1,137 @@
+﻿    <div class="pipe-grid">
+      <div class="pipe-main">
+
+        <section class="panel" data-roles="seller">
+          <div class="phead"><div class="badge">&#9650;</div><div><h2>Opportunities requiring attention (10)</h2><div class="sub">High-value and at-risk opportunities that need your focus</div></div><span class="spacer"></span><span class="meta" data-count></span></div>
+          <div class="filters">
+            <input class="inp" type="search" placeholder="Search opportunities" data-filter="q">
+            <select class="sel" data-filter="stage"><option value="all">All stages</option><option>Discover</option><option>Qualify</option><option>Develop Proposal</option><option>In Negotiation</option></select>
+            <select class="sel" data-filter="issue"><option value="all">All issue types</option><option>Close date at risk</option><option>Missing next action</option><option>No recent activity</option><option>On track</option></select>
+            <select class="sel" data-filter="sector"><option value="all">All sectors</option><option>Private Sector</option><option>Financial Services</option><option>Ireland Public Sector</option><option>UK Public Sector</option></select>
+            <button class="btn sm out" type="button" data-clear>Clear all filters</button>
+          </div>
+          <div class="scroll">
+          <table class="tbl issue-table">
+            <thead><tr><th>Opportunity</th><th>Account</th><th>Issue log</th><th>Severity</th><th>Expected close</th><th>Stage</th><th>Action</th><th></th></tr></thead>
+            <tbody>
+              <tr data-sector="Financial Services" data-stage="Qualify" data-issue="Close date at risk"><td><div class="strong">Sample Opportunity Bravo 1</div><div class="sm-t">EUR 120,000 · OPP-1002</div></td><td>Sample Account Bravo</td><td><span class="issue issue-crit">Close date at risk</span></td><td><span class="pill p-red">High</span></td><td><input class="dateinp" type="date" value="2026-11-05"></td><td>Qualify</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="Private Sector" data-stage="Qualify" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 1</div><div class="sm-t">EUR 85,000 · OPP-1001</div></td><td>Sample Account Alpha</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2026-12-15"></td><td>Qualify</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="Private Sector" data-stage="Qualify" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 4</div><div class="sm-t">EUR 27,000 · OPP-1020</div></td><td>Sample Account Alpha</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2027-03-05"></td><td>Qualify</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="UK Public Sector" data-stage="Qualify" data-issue="On track"><td><div class="strong">Sample Opportunity Lima 1</div><div class="sm-t">GBP 39,000 · OPP-1014</div></td><td>Sample Account Lima</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2026-12-10"></td><td>Qualify</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="Private Sector" data-stage="Discover" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 3</div><div class="sm-t">EUR 38,000 · OPP-1019</div></td><td>Sample Account Alpha</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2027-02-12"></td><td>Discover</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="UK Public Sector" data-stage="Discover" data-issue="On track"><td><div class="strong">Sample Opportunity Lima 2</div><div class="sm-t">GBP 26,000 · OPP-1017</div></td><td>Sample Account Lima</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2027-01-29"></td><td>Discover</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="Private Sector" data-stage="Develop Proposal" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 2</div><div class="sm-t">EUR 64,000 · OPP-1018</div></td><td>Sample Account Alpha</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2026-12-22"></td><td>Develop Proposal</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="Financial Services" data-stage="Develop Proposal" data-issue="On track"><td><div class="strong">Sample Opportunity Mike 1</div><div class="sm-t">EUR 110,000 · OPP-1015</div></td><td>Sample Account Mike</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2026-12-18"></td><td>Develop Proposal</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="Ireland Public Sector" data-stage="In Negotiation" data-issue="On track"><td><div class="strong">Sample Opportunity November 1</div><div class="sm-t">EUR 220,000 · OPP-1016</div></td><td>Sample Account November</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2026-12-15"></td><td>In Negotiation</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-sector="Private Sector" data-stage="In Negotiation" data-issue="On track"><td><div class="strong">Sample Opportunity Alpha 5</div><div class="sm-t">EUR 140,000 · OPP-1021</div></td><td>Sample Account Alpha</td><td><span class="issue issue-ok">On track</span></td><td><span class="pill p-green">Low</span></td><td><input class="dateinp" type="date" value="2026-12-04"></td><td>In Negotiation</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="pager"><span>Showing 1 to 10 of 10 opportunities</span><span><span class="pg on">1</span></span></div>
+        </section>
+
+        <section class="panel" data-roles="manager leader">
+          <div class="phead"><div class="badge">&#9650;</div><div><h2>Opportunities requiring attention: <span data-roles="manager">team (5)</span><span data-roles="leader">all sellers (8)</span></h2><div class="sub">Open opportunities with an exception. Managers see SELL-01 to 04. CCO, DCO and Admin see all sellers</div></div><span class="spacer"></span><span class="meta" data-count></span></div>
+          <div class="filters">
+            <input class="inp" type="search" placeholder="Search opportunities, accounts or owners" data-filter="q">
+            <select class="sel" data-filter="stage"><option value="all">All stages</option><option>Discover</option><option>Qualify</option><option>Develop Proposal</option><option>In Negotiation</option></select>
+            <select class="sel" data-filter="issue"><option value="all">All issue types</option><option>Close date at risk</option><option>Missing next action</option><option>No recent activity</option></select>
+            <select class="sel" data-filter="sector"><option value="all">All sectors</option><option>Private Sector</option><option>Financial Services</option><option>Ireland Public Sector</option><option>UK Public Sector</option></select>
+            <button class="btn sm out" type="button" data-clear>Clear all filters</button>
+          </div>
+          <div class="scroll">
+          <table class="tbl issue-table">
+            <thead><tr><th>Opportunity</th><th>Account</th><th>Owner</th><th>Issue log</th><th>Severity</th><th>Expected close</th><th>Stage</th><th>Action</th><th></th></tr></thead>
+            <tbody>
+              <tr data-roles="manager leader" data-sector="Financial Services" data-stage="Qualify" data-issue="Close date at risk"><td><div class="strong">Sample Opportunity Bravo 1</div><div class="sm-t">OPP-1002</div></td><td>Sample Account Bravo</td><td>Test Seller 01</td><td><span class="issue issue-crit">Close date at risk</span></td><td><span class="pill p-red">High</span></td><td><input class="dateinp" type="date" value="2026-11-05"></td><td>Qualify</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-roles="manager leader" data-sector="UK Public Sector" data-stage="Develop Proposal" data-issue="Missing next action"><td><div class="strong">Sample Opportunity Delta 1</div><div class="sm-t">GBP 215,000 · OPP-1004</div></td><td>Sample Account Delta</td><td>Test Seller 02</td><td><span class="issue issue-warn">Missing next action</span></td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-12-04"></td><td>Develop Proposal</td><td><button class="btn sm out" type="button" data-review>Add action</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-roles="manager leader" data-sector="Private Sector" data-stage="In Negotiation" data-issue="No recent activity"><td><div class="strong">Sample Opportunity Echo 1</div><div class="sm-t">EUR 410,000 · OPP-1005</div></td><td>Sample Account Echo</td><td>Test Seller 03</td><td><span class="issue issue-warn">No recent activity</span></td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-11-30"></td><td>In Negotiation</td><td><button class="btn sm out" type="button" data-review>Add action</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-roles="manager leader" data-sector="UK Public Sector" data-stage="In Negotiation" data-issue="Close date at risk"><td><div class="strong">Sample Opportunity Golf 1</div><div class="sm-t">GBP 155,000 · OPP-1007</div></td><td>Sample Account Golf</td><td>Test Seller 04</td><td><span class="issue issue-crit">Close date at risk</span></td><td><span class="pill p-red">High</span></td><td><input class="dateinp" type="date" value="2026-11-10"></td><td>In Negotiation</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-roles="manager leader" data-sector="UK Public Sector" data-stage="Develop Proposal" data-issue="Missing next action"><td><div class="strong">Sample Opportunity Golf 2</div><div class="sm-t">GBP 82,000 · OPP-1008</div></td><td>Sample Account Golf</td><td>Test Seller 04</td><td><span class="issue issue-warn">Missing next action</span></td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-12-11"></td><td>Develop Proposal</td><td><button class="btn sm out" type="button" data-review>Add action</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-roles="leader" data-sector="Ireland Public Sector" data-stage="In Negotiation" data-issue="No recent activity"><td><div class="strong">Sample Opportunity India 1</div><div class="sm-t">EUR 310,000 · OPP-1009</div></td><td>Sample Account Hotel</td><td>Test Seller 05</td><td><span class="issue issue-warn">No recent activity</span></td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-12-08"></td><td>In Negotiation</td><td><button class="btn sm out" type="button" data-review>Add action</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-roles="leader" data-sector="UK Public Sector" data-stage="Discover" data-issue="Close date at risk"><td><div class="strong">Sample Opportunity Juliet 1</div><div class="sm-t">GBP 65,000 · OPP-1011</div></td><td>Sample Account Juliet</td><td>Test Seller 06</td><td><span class="issue issue-crit">Close date at risk</span></td><td><span class="pill p-red">High</span></td><td><input class="dateinp" type="date" value="2026-10-30"></td><td>Discover</td><td><button class="btn sm out" type="button" data-review>Review</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+              <tr data-roles="leader" data-sector="Ireland Public Sector" data-stage="Develop Proposal" data-issue="Missing next action"><td><div class="strong">Sample Opportunity Juliet 2</div><div class="sm-t">EUR 150,000 · OPP-1012</div></td><td>Sample Account Kilo</td><td>Test Seller 06</td><td><span class="issue issue-warn">Missing next action</span></td><td><span class="pill p-amber">Medium</span></td><td><input class="dateinp" type="date" value="2026-12-20"></td><td>Develop Proposal</td><td><button class="btn sm out" type="button" data-review>Add action</button></td><td><button class="rowmenu" type="button" aria-label="More">&#8943;</button></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="pager"><span>Showing 1 to 8 of 8 opportunities</span><span><span class="pg on">1</span></span></div>
+        </section>
+
+        <section class="panel" data-roles="seller">
+          <div class="phead"><div class="badge">&#8635;</div><div><h2>Recent material movements and resolved exceptions</h2><div class="sub">Latest changes across your opportunities (last 14 days)</div></div><span class="spacer"></span><span class="sel">Last 14 days</span><a class="more" href="#">View all</a></div>
+          <div class="scroll">
+          <table class="tbl">
+            <thead><tr><th>Date</th><th>Opportunity</th><th>Account</th><th>Change</th><th>Previous &rarr; New</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>9 Nov 2026</td><td>Sample Opportunity Alpha 1</td><td>Sample Account Alpha</td><td>Estimated TCV</td><td>EUR 80,000 &rarr; 85,000</td><td><span class="src d365">Dynamics 365</span></td></tr>
+              <tr><td>30 Oct 2026</td><td>Sample Opportunity Bravo 1</td><td>Sample Account Bravo</td><td>Close date moved</td><td>28 Oct &rarr; 5 Nov 2026</td><td><span class="src d365">Dynamics 365</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="note">Changes on opportunities owned by other sellers are not shown under the access policy.</div>
+        </section>
+
+        <section class="panel" data-roles="manager leader">
+          <div class="phead"><div class="badge">&#8635;</div><div><h2>Recent material movements and resolved exceptions</h2><div class="sub">Latest changes across your team's opportunities (last 14 days)</div></div><span class="spacer"></span><span class="sel">Last 14 days</span><a class="more" href="#">View all</a></div>
+          <div class="scroll">
+          <table class="tbl">
+            <thead><tr><th>Date</th><th>Opportunity</th><th>Account</th><th>Owner</th><th>Change</th><th>Previous &rarr; New</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>9 Nov 2026</td><td>Sample Opportunity Alpha 1</td><td>Sample Account Alpha</td><td>Test Seller 01</td><td>Estimated TCV</td><td>EUR 80,000 &rarr; 85,000</td><td><span class="src d365">Dynamics 365</span></td></tr>
+              <tr><td>6 Nov 2026</td><td>Sample Opportunity Echo 1</td><td>Sample Account Echo</td><td>Test Seller 03</td><td>Close date moved</td><td>20 Nov &rarr; 30 Nov 2026</td><td><span class="src d365">Dynamics 365</span></td></tr>
+              <tr><td>4 Nov 2026</td><td>Sample Opportunity Delta 1</td><td>Sample Account Delta</td><td>Test Seller 02</td><td>Next action moved</td><td>6 Nov &rarr; 9 Nov 2026</td><td><span class="src d365">Dynamics 365</span></td></tr>
+              <tr><td>2 Nov 2026</td><td>Sample Opportunity Delta 1</td><td>Sample Account Delta</td><td>Test Seller 02</td><td>Stage changed</td><td>Qualify &rarr; Develop Proposal</td><td><span class="src d365">Dynamics 365</span></td></tr>
+              <tr><td>30 Oct 2026</td><td>Sample Opportunity Bravo 1</td><td>Sample Account Bravo</td><td>Test Seller 01</td><td>Close date moved</td><td>28 Oct &rarr; 5 Nov 2026</td><td><span class="src d365">Dynamics 365</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+        </section>
+      </div>
+
+      <aside class="pipe-side">
+        <section class="panel" data-roles="seller">
+          <div class="phead"><div class="badge">&#10022;</div><div><h2>Deal-health insights</h2><div class="sub">Click a theme to filter the table</div></div></div>
+          <div class="ins clickable" data-set-filter="issue|Close date at risk"><span class="num" style="background:var(--red-bg);color:var(--red)">1</span><span class="t">Opportunities with stale close dates</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins"><span class="num" style="background:var(--grey-bg);color:var(--grey)">0</span><span class="t">Missing next actions</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins"><span class="num" style="background:var(--grey-bg);color:var(--grey)">0</span><span class="t">No recent activity (over 21 days)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins"><span class="num" style="background:var(--blue-bg);color:var(--blue)">0</span><span class="t">Approvals delayed (rule not in sample)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|On track"><span class="num" style="background:var(--green-bg);color:var(--green)">9</span><span class="t">Opportunities on track</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|all"><span class="num" style="background:var(--teal-soft);color:var(--teal-ink)">&#8634;</span><span class="t"><strong>Show all opportunities (reset)</strong></span><span class="chev">&rsaquo;</span></div>
+        </section>
+        <section class="panel" data-roles="manager">
+          <div class="phead"><div class="badge">&#10022;</div><div><h2>Team deal-health</h2><div class="sub">Click a theme to filter the table</div></div></div>
+          <div class="ins clickable" data-set-filter="issue|Close date at risk"><span class="num" style="background:var(--red-bg);color:var(--red)">2</span><span class="t">Stale close dates (Bravo 1, Golf 1)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|Missing next action"><span class="num" style="background:var(--amber-bg);color:var(--amber)">2</span><span class="t">Missing next actions (Delta 1, Golf 2)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|No recent activity"><span class="num" style="background:var(--amber-bg);color:var(--amber)">1</span><span class="t">No recent activity (Echo 1)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|all"><span class="num" style="background:var(--teal-soft);color:var(--teal-ink)">&#8634;</span><span class="t"><strong>Show all opportunities (reset)</strong></span><span class="chev">&rsaquo;</span></div>
+        </section>
+        <section class="panel" data-roles="leader">
+          <div class="phead"><div class="badge">&#10022;</div><div><h2>All-seller deal-health</h2><div class="sub">Click a theme to filter the table</div></div></div>
+          <div class="ins clickable" data-set-filter="issue|Close date at risk"><span class="num" style="background:var(--red-bg);color:var(--red)">3</span><span class="t">Stale close dates</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|Missing next action"><span class="num" style="background:var(--amber-bg);color:var(--amber)">3</span><span class="t">Missing next actions</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|No recent activity"><span class="num" style="background:var(--amber-bg);color:var(--amber)">2</span><span class="t">No recent activity</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins clickable" data-set-filter="issue|all"><span class="num" style="background:var(--teal-soft);color:var(--teal-ink)">&#8634;</span><span class="t"><strong>Show all opportunities (reset)</strong></span><span class="chev">&rsaquo;</span></div>
+        </section>
+        <section class="panel" data-roles="seller">
+          <div class="phead"><div class="badge">&#9888;</div><div><h2>Common risk themes</h2><div class="sub">From your open opportunities only</div></div></div>
+          <div class="ins"><span class="num" style="background:var(--red-bg);color:var(--red)">1</span><span class="t">Close date in the past (Bravo 1)</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins"><span class="num" style="background:var(--amber-bg);color:var(--amber)">1</span><span class="t">Customer contact on Lima 2 is 6 days old</span><span class="chev">&rsaquo;</span></div>
+        </section>
+        <section class="panel" data-roles="manager leader">
+          <div class="phead"><div class="badge">&#9888;</div><div><h2>Common risk themes</h2><div class="sub">Top themes from open exceptions</div></div></div>
+          <div class="ins"><span class="num" style="background:var(--red-bg);color:var(--red)">3</span><span class="t">Close dates in the past</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins"><span class="num" style="background:var(--amber-bg);color:var(--amber)">3</span><span class="t">Next actions overdue</span><span class="chev">&rsaquo;</span></div>
+          <div class="ins"><span class="num" style="background:var(--amber-bg);color:var(--amber)">2</span><span class="t">Customer contact gap over 21 days</span><span class="chev">&rsaquo;</span></div>
+        </section>
+        <section class="panel">
+          <div class="phead"><div class="badge">&#10003;</div><div><h2>Recommended actions</h2><div class="sub">Tick off as you complete them</div></div></div>
+          <div class="step" data-roles="seller"><span class="chk"></span><span>Reconfirm the Bravo 1 close date with the buyer</span><span class="chev">&rsaquo;</span></div>
+          <div class="step" data-roles="seller"><span class="chk"></span><span>Log a customer contact on Alpha 3 before 12 Nov</span><span class="chev">&rsaquo;</span></div>
+          <div class="step" data-roles="seller"><span class="chk"></span><span>Confirm the Alpha 5 negotiation timeline (close 4 Dec)</span><span class="chev">&rsaquo;</span></div>
+          <div class="step" data-roles="manager leader"><span class="chk"></span><span>Reconfirm close dates past due with each owner</span><span class="chev">&rsaquo;</span></div>
+          <div class="step" data-roles="manager leader"><span class="chk"></span><span>Set next actions on Delta 1, Golf 2 and Juliet 2</span><span class="chev">&rsaquo;</span></div>
+          <div class="step" data-roles="manager leader"><span class="chk"></span><span>Review Echo 1 activity with Test Seller 03</span><span class="chev">&rsaquo;</span></div>
+        </section>
+      </aside>
+    </div>
+

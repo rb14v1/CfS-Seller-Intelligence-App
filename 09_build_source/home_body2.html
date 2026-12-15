@@ -1,0 +1,123 @@
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">Thursday 12 November 2026</div>
+        <h2>Good morning, Test Seller 01</h2>
+        <p>You have 1 opportunity needing attention, 2 renewals due within 30 days and 5 actions to complete today.</p>
+      </div>
+      <div class="hero-cta"><a class="btn" href="pipeline.html">Open pipeline</a><a class="btn out" href="renewals.html">Renewals</a></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card accent-teal">
+        <div class="kpi-ico">&#9650;</div>
+        <div class="kpi-body"><div class="kpi-val">10</div><div class="kpi-lbl">Open opportunities</div></div>
+        <div class="kpi-side"><span class="trend up">&#9650; 2 this week</span><svg class="spark" viewBox="0 0 80 28"><polyline points="0,22 12,18 24,20 36,12 48,14 60,8 72,10 80,4" /></svg></div>
+      </div>
+      <div class="kpi-card accent-red">
+        <div class="kpi-ico">&#9888;</div>
+        <div class="kpi-body"><div class="kpi-val">1</div><div class="kpi-lbl">Needs attention</div></div>
+        <div class="kpi-side"><span class="trend down">&#9660; 1 since Monday</span><svg class="spark" viewBox="0 0 80 28"><polyline points="0,8 12,10 24,6 36,12 48,16 60,14 72,18 80,20" /></svg></div>
+      </div>
+      <div class="kpi-card accent-amber">
+        <div class="kpi-ico">&#8635;</div>
+        <div class="kpi-body"><div class="kpi-val">5</div><div class="kpi-lbl">Renewals in 90 days</div></div>
+        <div class="kpi-side"><span class="trend flat">&#8594; no change</span><svg class="spark" viewBox="0 0 80 28"><polyline points="0,14 12,14 24,12 36,14 48,13 60,14 72,13 80,14" /></svg></div>
+      </div>
+      <div class="kpi-card accent-green">
+        <div class="kpi-ico">&#10003;</div>
+        <div class="kpi-body"><div class="kpi-val">5</div><div class="kpi-lbl">Actions due</div></div>
+        <div class="kpi-side"><span class="trend up">&#9650; 3 done this week</span><svg class="spark" viewBox="0 0 80 28"><polyline points="0,20 12,18 24,16 36,14 48,12 60,10 72,8 80,6" /></svg></div>
+      </div>
+    </div>
+
+    <div class="row c2">
+      <section class="panel chart-card">
+        <div class="phead"><div class="badge">&#9632;</div><div><h2>Pipeline by stage</h2><div class="sub">Select a segment to filter your opportunities</div></div><span class="spacer"></span><button class="btn sm out" type="button" data-pick-clear>Clear</button></div>
+        {{DONUT_STAGE}}
+      </section>
+      <section class="panel chart-card">
+        <div class="phead"><div class="badge">&#9632;</div><div><h2>Renewals by band</h2><div class="sub">Select a bar to filter your renewals</div></div></div>
+        <div class="bar-chart">
+          <div class="bar-col" data-pick="band" data-value="red"><div class="bar-track"><div class="bar-fill" style="height:100%;background:var(--red)"></div></div><b>2</b><span>30 days or less</span></div>
+          <div class="bar-col" data-pick="band" data-value="amber"><div class="bar-track"><div class="bar-fill" style="height:100%;background:var(--amber)"></div></div><b>2</b><span>31 to 60 days</span></div>
+          <div class="bar-col" data-pick="band" data-value="green"><div class="bar-track"><div class="bar-fill" style="height:50%;background:var(--green)"></div></div><b>1</b><span>61 to 90 days</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="row c1">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#10148;</div><div><h2>Do next (5)</h2><div class="sub">Ranked by urgency across meetings, renewals and actions</div></div></div>
+        <div class="body">
+          <div class="li"><div class="lead"><span class="chk"></span><div><div class="t">Review close date: Sample Opportunity Bravo 1</div><div class="m">Expected close 5 Nov has passed · EUR 120,000</div></div></div><button class="btn sm" type="button" data-done>Mark done</button></div>
+          <div class="li"><div class="lead"><span class="chk"></span><div><div class="t">Prepare: Sample Account Alpha discovery call</div><div class="m">Starts 10:00 · in 40 min · Test contacts A and B</div></div></div><button class="btn sm" type="button" data-select-meeting="alpha">Prepare</button></div>
+          <div class="li"><div class="lead"><span class="chk"></span><div><div class="t">Engage customer: Sample Account Lima renewal</div><div class="m">Contract ends in 20 days · Reminder not yet due</div></div></div><button class="btn sm out" type="button" data-done>Mark done</button></div>
+          <div class="li"><div class="lead"><span class="chk"></span><div><div class="t">Match unmatched prospect call to an account</div><div class="m">14:00 today · domain not in CRM</div></div></div><button class="btn sm out" type="button" data-match>Match to account</button></div>
+          <div class="li"><div class="lead"><span class="chk"></span><div><div class="t">Update next action: Sample Opportunity Lima 1</div><div class="m">Next action due 14 Nov · Qualify · GBP 39,000</div></div></div><button class="btn sm out" type="button" data-done>Mark done</button></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="row c2">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9638;</div><div><h2>Upcoming meetings (5)</h2><div class="sub">Customer meetings, external attendees only</div></div><a class="more" href="meetings.html">View all &rsaquo;</a></div>
+        <div class="body">
+          <div class="li"><div class="lead"><div class="time">Fri 13 Nov 10:00</div><div><div class="t">Sample Account Alpha: discovery call</div><div class="m">Test contacts A and B · Outlook</div></div></div><span class="pill p-green" data-state>Brief ready</span></div>
+          <div class="li"><div class="lead"><div class="time">Fri 13 Nov 12:00</div><div><div class="t">Sample Account Lima: renewal call</div><div class="m">Renewal of 20 days · Teams</div></div></div><span class="pill p-amber" data-state>Not prepared</span></div>
+          <div class="li"><div class="lead"><div class="time">Fri 13 Nov 14:00</div><div><div class="t">Unmatched prospect call</div><div class="m">Domain not in CRM. Brief not generated</div></div></div><span class="pill p-red" data-state>No CRM match</span></div>
+          <div class="li"><div class="lead"><div class="time">Fri 13 Nov 15:00</div><div><div class="t">Sample Account Mike: product review</div><div class="m">Develop Proposal opportunity linked</div></div></div><span class="pill p-amber" data-state>Not prepared</span></div>
+          <div class="li"><div class="lead"><div class="time">Mon 16 Nov 10:00</div><div><div class="t">Sample Account November: kickoff</div><div class="m">In Negotiation opportunity linked</div></div></div><span class="pill p-grey" data-state>Not yet due</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9650;</div><div><h2>Your opportunities (10)</h2><div class="sub">Tap an item to see its details</div></div><a class="more" href="pipeline.html">View all &rsaquo;</a></div>
+        <div class="body">
+          <details class="xrow" data-stage="Qualify"><summary><span class="t">Sample Opportunity Bravo 1</span><span class="pill p-red">Close date at risk</span></summary><div class="xbody">Sample Account Bravo · Qualify · EUR 120,000 · close 5 Nov 2026 (passed)</div></details>
+          <details class="xrow" data-stage="Qualify"><summary><span class="t">Sample Opportunity Alpha 1</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account Alpha · Qualify · EUR 85,000 · close 15 Dec 2026</div></details>
+          <details class="xrow" data-stage="Qualify"><summary><span class="t">Sample Opportunity Lima 1</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account Lima · Qualify · GBP 39,000 · close 10 Dec 2026</div></details>
+          <details class="xrow" data-stage="Discover"><summary><span class="t">Sample Opportunity Alpha 3</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account Alpha · Discover · EUR 38,000 · close 12 Feb 2027</div></details>
+          <details class="xrow" data-stage="Discover"><summary><span class="t">Sample Opportunity Lima 2</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account Lima · Discover · GBP 26,000 · close 29 Jan 2027</div></details>
+          <details class="xrow" data-stage="Develop Proposal"><summary><span class="t">Sample Opportunity Alpha 2</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account Alpha · Develop Proposal · EUR 64,000 · close 22 Dec 2026</div></details>
+          <details class="xrow" data-stage="Develop Proposal"><summary><span class="t">Sample Opportunity Mike 1</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account Mike · Develop Proposal · EUR 110,000 · close 18 Dec 2026</div></details>
+          <details class="xrow" data-stage="In Negotiation"><summary><span class="t">Sample Opportunity November 1</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account November · In Negotiation · EUR 220,000 · close 15 Dec 2026</div></details>
+          <details class="xrow" data-stage="In Negotiation"><summary><span class="t">Sample Opportunity Alpha 5</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account Alpha · In Negotiation · EUR 140,000 · close 4 Dec 2026</div></details>
+          <details class="xrow" data-stage="Qualify"><summary><span class="t">Sample Opportunity Alpha 4</span><span class="pill p-green">On track</span></summary><div class="xbody">Sample Account Alpha · Qualify · EUR 27,000 · close 5 Mar 2027</div></details>
+        </div>
+      </section>
+    </div>
+
+    <div class="row c2">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#8635;</div><div><h2>Renewals, next 90 days (5)</h2><div class="sub">Bands from contract end date. Test entries</div></div><a class="more" href="renewals.html">View all &rsaquo;</a></div>
+        <div class="body">
+          <div class="li" data-band="red"><div class="lead"><div><div class="t">Sample Account Alpha</div><div class="m">End 27 Nov 2026 · 15 days</div></div></div><span class="pill p-red">30 days or less</span></div>
+          <div class="li" data-band="red"><div class="lead"><div><div class="t">Sample Account Lima</div><div class="m">End 2 Dec 2026 · 20 days</div></div></div><span class="pill p-red">30 days or less</span></div>
+          <div class="li" data-band="amber"><div class="lead"><div><div class="t">Sample Account Bravo</div><div class="m">End 27 Dec 2026 · 45 days</div></div></div><span class="pill p-amber">31 to 60 days</span></div>
+          <div class="li" data-band="amber"><div class="lead"><div><div class="t">Sample Account Mike</div><div class="m">End 6 Jan 2027 · 55 days</div></div></div><span class="pill p-amber">31 to 60 days</span></div>
+          <div class="li" data-band="green"><div class="lead"><div><div class="t">Sample Account November</div><div class="m">End 21 Jan 2027 · 70 days</div></div></div><span class="pill p-green">61 to 90 days</span></div>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="phead"><div class="badge">&#10003;</div><div><h2>Actions due (5)</h2><div class="sub">Generated from your open alerts and renewals</div></div></div>
+        <div class="body">
+          <div class="li"><div class="lead"><span class="chk"></span><div class="t">Review close date: Sample Opportunity Bravo 1</div></div><span class="due">Today</span></div>
+          <div class="li"><div class="lead"><span class="chk"></span><div class="t">Prepare renewal call: Sample Account Lima</div></div><span class="due">Tomorrow</span></div>
+          <div class="li"><div class="lead"><span class="chk"></span><div class="t">Update next action: Sample Opportunity Lima 1</div></div><span class="due">14 Nov</span></div>
+          <div class="li"><div class="lead"><span class="chk"></span><div class="t">Log activity: Sample Opportunity Alpha 5</div></div><span class="due">16 Nov</span></div>
+          <div class="li"><div class="lead"><span class="chk"></span><div class="t">Prepare renewal proposal: Sample Account Mike</div></div><span class="due">17 Nov</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="row c1">
+      <section class="panel">
+        <div class="phead"><div class="badge">&#9632;</div><div><h2>Account news (5)</h2><div class="sub">Sample headlines from approved sample sources, linked to your accounts</div></div><a class="more" href="accounts.html">View all &rsaquo;</a></div>
+        <div class="news-grid">
+          <div class="news-card"><div class="news-tag">Private Sector</div><div class="t">Data platform investment</div><div class="m">Sample Account Alpha · Sample News Source A · 9 Nov 2026</div><span class="src news">OFF-DATA-01 (suggested)</span></div>
+          <div class="news-card"><div class="news-tag">UK Public Sector</div><div class="t">Fleet modernisation</div><div class="m">Sample Account Lima · Sample News Source B · 8 Nov 2026</div><span class="src news">OFF-CLOUD-02 (suggested)</span></div>
+          <div class="news-card"><div class="news-tag">Financial Services</div><div class="t">Analytics hiring</div><div class="m">Sample Account Mike · Sample News Source A · 10 Nov 2026</div><span class="src news">OFF-DATA-01 (suggested)</span></div>
+          <div class="news-card"><div class="news-tag">Ireland Public Sector</div><div class="t">Regional expansion</div><div class="m">Sample Account November · Sample News Source B · 6 Nov 2026</div><span class="src news">OFF-PROC-03 (suggested)</span></div>
+          <div class="news-card"><div class="news-tag">Financial Services</div><div class="t">Contract review</div><div class="m">Sample Account Bravo · Sample News Source A · 4 Nov 2026</div><span class="src news">OFF-PROC-03 (suggested)</span></div>
+        </div>
+      </section>
+    </div>

@@ -1,0 +1,7 @@
+audit_id,opportunity_id,field,old_value,new_value,changed_on,changed_by,note
+AUD-01,OPP-1002,Expected close date,2026-10-28,2026-11-05,2026-10-30,SELL-01,Moved later. Now before reference date
+AUD-02,OPP-1004,Stage,Qualify,Develop Proposal,2026-11-02,SELL-02,Stage advanced
+AUD-03,OPP-1004,Next action date,2026-11-06,2026-11-09,2026-11-04,SELL-02,Moved later. Still overdue at reference date
+AUD-04,OPP-1005,Expected close date,2026-11-20,2026-11-30,2026-11-06,SELL-03,Moved later
+AUD-05,OPP-1001,Estimated TCV (EUR),80000,85000,2026-11-09,SELL-01,Value increased
+AUD-06,OPP-1003,Expected close date,2026-11-30,2026-12-18,2026-10-25,SELL-02,Outside 14-day window. Must be excluded from Material movements

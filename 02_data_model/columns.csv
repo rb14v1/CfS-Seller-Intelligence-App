@@ -1,0 +1,45 @@
+table,display_name,column_logical_name,display_name_column,type,choices,required,step,notes
+si_sellerAlert,Seller Alert,si_alerttitle,Alert title,Single line of text,,Yes,B1,
+si_sellerAlert,Seller Alert,si_alerttype,Alert type,Choice,Close date at risk|Approval required|No recent activity|Stage ageing|Missing next action|Renewal window|Meeting preparation|Critical control|Test,Yes,B1,Critical control rows are never suppressed (plan 8.2)
+si_sellerAlert,Seller Alert,si_severity,Severity,Choice,Critical|High|Medium|Low,Yes,B1,
+si_sellerAlert,Seller Alert,si_source,Source,Single line of text,,No,B1,Rule name or system that raised the alert
+si_sellerAlert,Seller Alert,si_relatedopportunity,Related opportunity,Lookup,Opportunity,No,B1,Use with Related account when the alert concerns a contract or account
+si_sellerAlert,Seller Alert,si_relatedaccount,Related account,Lookup,Account,No,B1,Guide B1 asks for Opportunity Account or Contract. Contract is not a standard table; use Account until Sirion mapping is confirmed (step 5.1)
+si_sellerAlert,Seller Alert,si_owner,Owner,Lookup,User,Yes,B1,Standard owner field
+si_sellerAlert,Seller Alert,si_createdon,Created on,Date and time,,Yes,B1,Standard created on is acceptable if already present
+si_sellerAlert,Seller Alert,si_duedate,Due date,Date only,,No,B1,
+si_sellerAlert,Seller Alert,si_status,Status,Choice,New|Seen|Actioned|Snoozed|Closed,Yes,B1,Default New
+si_sellerAlert,Seller Alert,si_businesseventkey,Business event key,Single line of text,,Yes,B1,Format: RULE_CODE|record ID|window (for example CLOSE_DATE|guid|). Unique per event (plan 8.2)
+si_sellerPreference,Seller Preference,si_seller,Seller,Lookup,User,Yes,B2,
+si_sellerPreference,Seller Preference,si_channelsummary,Channel for summary,Multi-select choice,Email|Teams|In-app,Yes,B2,Guide lists one choice; multi-select matches plan 8.2 (independent channels)
+si_sellerPreference,Seller Preference,si_deliverytime,Delivery time,Time only,,Yes,B2,Default 08:00
+si_sellerPreference,Seller Preference,si_workingdays,Working days,Single line of text,,Yes,B2,Default Monday to Friday
+si_sellerPreference,Seller Preference,si_quiethoursstart,Quiet hours start,Time only,,Yes,B2,Default 19:00
+si_sellerPreference,Seller Preference,si_quiethoursend,Quiet hours end,Time only,,Yes,B2,Default 07:00
+si_sellerPreference,Seller Preference,si_timezone,Time zone,Single line of text,,Yes,B2,"IANA name, for example Europe/Dublin"
+si_sellerPreference,Seller Preference,si_summaryscope,Summary scope,Choice,My customers and deals|My customers only|All,Yes,B2,Default My customers and deals
+si_sellerPreference,Seller Preference,si_snoozedays,Snooze in days,Whole number,,Yes,B2,Default 1
+si_briefingItem,Briefing Item,si_title,Title,Single line of text,,Yes,B3,
+si_briefingItem,Briefing Item,si_itemtype,Item type,Choice,News|Signal|Offering|Action,Yes,B3,
+si_briefingItem,Briefing Item,si_sourcename,Source name,Single line of text,,Yes,B3,Approved sources only
+si_briefingItem,Briefing Item,si_sourcedate,Source date,Date only,,Yes,B3,
+si_briefingItem,Briefing Item,si_sourcelink,Source link,URL,,No,B3,
+si_briefingItem,Briefing Item,si_relatedaccount,Related account,Lookup,Account,Yes,B3,
+si_briefingItem,Briefing Item,si_usedinbrief,Used in brief,Yes/No,,Yes,B3,Default No
+si_briefingItem,Briefing Item,si_offeringreference,Offering reference,Single line of text,,No,B3,"Format OFF-XXXX-NN, for example OFF-DATA-01. Required when Item type is Offering"
+si_accountPlan,Account Plan,si_account,Account,Lookup,Account,Yes,B4,
+si_accountPlan,Account Plan,si_planstatus,Plan status,Choice,Draft|In progress|Reviewed|Approved,Yes,B4,Default Draft
+si_accountPlan,Account Plan,si_relationshiphealth,Relationship health,Choice,Strong|Stable|At risk,No,B4,
+si_accountPlan,Account Plan,si_nextreviewdue,Next review due,Date only,,No,B4,Set from plan cadence (plan 8.5)
+si_accountPlan,Account Plan,si_servicessummary,Services summary,Multiline text,,No,B4,
+si_accountPlan,Account Plan,si_stakeholdersbyrole,Stakeholders by role,Multiline text,,No,B4,No inferred influence or decision ratings (plan 6.2)
+si_accountPlan,Account Plan,si_initiatives,Initiatives,Multiline text,,No,B4,
+si_accountPlan,Account Plan,si_whitespacethemes,Whitespace themes,Multiline text,,No,B4,Label: AI-generated hypotheses for human review
+si_accountPlan,Account Plan,si_risks,Risks,Multiline text,,No,B4,
+si_accountPlan,Account Plan,si_nextactions,Next actions,Multiline text,,No,B4,
+si_accountPlan,Account Plan,si_reviewedbyseller,Reviewed by seller,Yes/No,,Yes,G3,Default No. Only a seller can set Yes (guide G3)
+Account,Account,si_contractenddate,Contract end date,Date only,,No,B5,Test entry until Sirion mapping is confirmed. Mark Test entry in notes
+Account,Account,si_renewalband,Renewal band,Single line of text (calculated),,No,B5 and E2,"Calculated: IF(days<=30 then 30 days or less; days<=60 then 31 to 60 days; days<=90 then 61 to 90 days; else Outside 90 days). Days from si_daystocontractend"
+Account,Account,si_daystocontractend,Days to contract end,Whole number (calculated),,No,E1,Calculated: DiffInDays(Today(), Contract end date)
+Opportunity,Opportunity,si_nextactiondate,Next action date,Date only,,No,C1,Confirm whether an existing next action field is available before adding this one
+Opportunity,Opportunity,si_approvalpendingsince,Approval pending since,Date only,,No,C1,Confirm whether the approval workflow already records this. Add only if missing
